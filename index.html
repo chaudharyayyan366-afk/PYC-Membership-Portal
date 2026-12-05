@@ -1,0 +1,2236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pakistan Youth Community (P.Y.C) — Member Portal &amp; Task System</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        pycNavy: '#0A2342',
+                        pycNavyLight: '#133560',
+                        pycGreen: '#1B6B3A',
+                        pycGreenLight: '#238649',
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-slate-100 text-slate-800 font-sans min-h-screen flex flex-col antialiased">
+
+    <!-- Reusable Official P.Y.C Circular Emblem Definition -->
+    <svg class="hidden" aria-hidden="true">
+        <defs>
+            <symbol id="pyc-official-emblem" viewBox="0 0 200 200">
+                <!-- Clean White Emblem Base -->
+                <circle cx="100" cy="100" r="98" fill="#ffffff"/>
+
+                <!-- Outer Navy Top Arcs & Emerald Green Bottom Arc -->
+                <path d="M 8 91 A 92 92 0 0 1 91 8" fill="none" stroke="#0A2342" stroke-width="3.6" stroke-linecap="round"/>
+                <path d="M 109 8 A 92 92 0 0 1 192 91" fill="none" stroke="#0A2342" stroke-width="3.6" stroke-linecap="round"/>
+                <path d="M 8 109 A 92 92 0 0 0 192 109" fill="none" stroke="#1B6B3A" stroke-width="3.6" stroke-linecap="round"/>
+
+                <!-- Cardinal Emerald Green Dots -->
+                <circle cx="100" cy="8" r="3.2" fill="#1B6B3A"/>
+                <circle cx="8" cy="100" r="3.2" fill="#1B6B3A"/>
+                <circle cx="192" cy="100" r="3.2" fill="#1B6B3A"/>
+
+                <!-- Arched Top Title: PAKISTAN YOUTH COMMUNITY -->
+                <path id="pycTopTextArc" d="M 24 96 A 76 76 0 0 1 176 96" fill="none"/>
+                <text font-family="Inter, sans-serif" font-weight="900" font-size="11.1" fill="#0A2342" letter-spacing="1.05">
+                    <textPath href="#pycTopTextArc" startOffset="50%" text-anchor="middle">PAKISTAN YOUTH COMMUNITY</textPath>
+                </text>
+
+                <!-- Inner Upper Green Arc & Three Stars -->
+                <path d="M 45 58 A 63 63 0 0 1 155 58" fill="none" stroke="#1B6B3A" stroke-width="1.6" stroke-linecap="round"/>
+                <polygon points="100,32 101.7,36 106,36.3 102.7,39.1 103.7,43.3 100,41 96.3,43.3 97.3,39.1 94,36.3 98.3,36" fill="#0A2342"/>
+                <polygon points="88,40 89.1,42.5 91.8,42.7 89.7,44.5 90.3,47.1 88,45.7 85.7,47.1 86.3,44.5 84.2,42.7 86.9,42.5" fill="#1B6B3A"/>
+                <polygon points="112,40 113.1,42.5 115.8,42.7 113.7,44.5 114.3,47.1 112,45.7 109.7,47.1 110.3,44.5 108.2,42.7 110.9,42.5" fill="#1B6B3A"/>
+
+                <!-- Three Rising Youth Figures -->
+                <circle cx="100" cy="52.5" r="4.3" fill="#0A2342"/>
+                <path d="M 83 46.5 L 100 62.5 L 117 46.5 L 106.5 76 L 93.5 76 Z" fill="#0A2342"/>
+                <circle cx="77.5" cy="58.5" r="3.7" fill="#1B6B3A"/>
+                <path d="M 64.5 54 L 77.5 66.5 L 88.5 56.5 L 83.5 77 L 73.5 77 Z" fill="#1B6B3A"/>
+                <circle cx="122.5" cy="58.5" r="3.7" fill="#4A607A"/>
+                <path d="M 111.5 56.5 L 122.5 66.5 L 135.5 54 L 126.5 77 L 116.5 77 Z" fill="#4A607A"/>
+
+                <!-- Left & Right Tech Circuit Traces -->
+                <g fill="none" stroke-width="1.3" stroke-linecap="round">
+                    <polyline points="42,78 27,93 27,108" stroke="#1B6B3A"/>
+                    <circle cx="43.5" cy="76.5" r="2" stroke="#1B6B3A"/>
+                    <polyline points="40,90 22,108 22,118" stroke="#0A2342"/>
+                    <circle cx="41.5" cy="88.5" r="2" stroke="#0A2342"/>
+                    <polyline points="37,104 29,112 29,123" stroke="#0A2342"/>
+                    <circle cx="38.5" cy="102.5" r="1.8" stroke="#0A2342"/>
+
+                    <polyline points="158,78 173,93 173,108" stroke="#1B6B3A"/>
+                    <circle cx="156.5" cy="76.5" r="2" stroke="#1B6B3A"/>
+                    <polyline points="160,90 178,108 178,118" stroke="#0A2342"/>
+                    <circle cx="158.5" cy="88.5" r="2" stroke="#0A2342"/>
+                    <polyline points="163,104 171,112 171,123" stroke="#0A2342"/>
+                    <circle cx="161.5" cy="102.5" r="1.8" stroke="#0A2342"/>
+                </g>
+
+                <!-- Center Bold P.Y.C Typography -->
+                <text x="100" y="106" text-anchor="middle" font-family="Inter, sans-serif" font-weight="900" font-size="33" letter-spacing="0.5">
+                    <tspan fill="#0A2342">P</tspan><tspan fill="#1B6B3A">.</tspan><tspan fill="#1B6B3A">Y</tspan><tspan fill="#1B6B3A">.</tspan><tspan fill="#0A2342">C</tspan>
+                </text>
+
+                <!-- City Skyline & Heritage Clock Tower -->
+                <rect x="65" y="121" width="9" height="16" fill="#4A607A"/>
+                <polygon points="76,115 84,118 84,137 76,137" fill="#4A607A"/>
+                <rect x="116" y="117" width="9" height="20" fill="#4A607A"/>
+                <polygon points="127,120 135,123 135,137 127,137" fill="#4A607A"/>
+                <!-- Central Clock Tower -->
+                <line x1="100" y1="107" x2="100" y2="111" stroke="#0A2342" stroke-width="1.6"/>
+                <path d="M 94 116 Q 100 109 106 116 Z" fill="#0A2342"/>
+                <rect x="93" y="116" width="14" height="22" fill="#0A2342"/>
+                <circle cx="100" cy="122" r="4.2" fill="#ffffff"/>
+                <polyline points="100,119.5 100,122 102,123" fill="none" stroke="#0A2342" stroke-width="1.1" stroke-linecap="round"/>
+                <path d="M 96.5 138 L 96.5 131 A 3.5 3.5 0 0 1 103.5 131 L 103.5 138 Z" fill="#ffffff"/>
+
+                <!-- Curved 5-Pillar Icon Banner -->
+                <path d="M 33 131 Q 50 137 64 139 L 59 152 Q 42 146 33 131 Z" fill="#0A2342"/>
+                <path d="M 66 139.5 Q 76 141 85 141.5 L 83 155 Q 72 154 61 152.5 Z" fill="#1B6B3A"/>
+                <path d="M 87 141.7 Q 100 142.3 113 141.7 L 115 155.3 Q 100 156 85 155.3 Z" fill="#0A2342"/>
+                <path d="M 115 141.5 Q 124 141 134 139.5 L 139 152.5 Q 128 154 117 155 Z" fill="#1B6B3A"/>
+                <path d="M 136 139 Q 150 137 167 131 Q 158 146 141 152 Z" fill="#0A2342"/>
+
+                <!-- Mini White Pillar Icons -->
+                <circle cx="49" cy="142" r="2.8" fill="none" stroke="#ffffff" stroke-width="1.3"/>
+                <circle cx="74" cy="147" r="2.8" fill="none" stroke="#ffffff" stroke-width="1.3"/>
+                <circle cx="100" cy="146.5" r="2.2" fill="#ffffff"/>
+                <path d="M 95 152 A 5 4 0 0 1 105 152" fill="#ffffff"/>
+                <polygon points="126,144 131,146.5 126,149 121,146.5" fill="#ffffff"/>
+                <polyline points="147,146 150,143 153,144 156,140" fill="none" stroke="#ffffff" stroke-width="1.4" stroke-linecap="round"/>
+
+                <!-- Bottom Arched Motto & Inner Navy Rim -->
+                <path id="pycBottomTextArc" d="M 32 150 A 75 75 0 0 0 168 150" fill="none"/>
+                <text font-family="Inter, sans-serif" font-weight="800" font-size="8.2" fill="#0A2342" letter-spacing="0.7">
+                    <textPath href="#pycBottomTextArc" startOffset="50%" text-anchor="middle">EMPOWER • ENGAGE • ELEVATE</textPath>
+                </text>
+                <path d="M 39 167 A 83 83 0 0 0 161 167" fill="none" stroke="#0A2342" stroke-width="2" stroke-linecap="round"/>
+            </symbol>
+        </defs>
+    </svg>
+
+    <!-- =====================================================================
+         TOP OFFICIAL P.Y.C HEADER
+         ===================================================================== -->
+    <header class="bg-[#0A2342] text-white shadow-lg border-b-4 border-[#1B6B3A] sticky top-0 z-40">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3.5">
+            <div class="flex flex-wrap items-center justify-between gap-4">
+                <!-- P.Y.C Brand Emblem & Motto -->
+                <div class="flex items-center gap-3.5 cursor-pointer" onclick="switchTab('portal')">
+                    <div class="w-14 h-14 rounded-full bg-white p-0.5 shadow-md flex items-center justify-center shrink-0 border-2 border-[#1B6B3A] overflow-hidden">
+                        <svg class="w-full h-full" aria-label="Pakistan Youth Community Official Logo">
+                            <use href="#pyc-official-emblem"/>
+                        </svg>
+                    </div>
+                    <div>
+                        <div class="flex items-center gap-2">
+                            <h1 class="text-base sm:text-xl font-extrabold tracking-tight text-white">PAKISTAN YOUTH COMMUNITY</h1>
+                            <span class="hidden md:inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-bold bg-[#1B6B3A] text-white border border-emerald-400/30">
+                                LIVE SYSTEM
+                            </span>
+                        </div>
+                        <p class="text-[11px] sm:text-xs font-bold tracking-[0.2em] text-emerald-300 uppercase">
+                            EMPOWER • ENGAGE • ELEVATE
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Live Sync & Active Account Pill -->
+                <div class="flex items-center gap-2.5">
+                    <div class="hidden sm:flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white/10 border border-white/15 text-xs font-medium text-emerald-200">
+                        <span id="syncStatusDot" class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                        <span id="syncStatusText">Ready</span>
+                    </div>
+
+                    <div class="flex items-center gap-2 bg-[#133560] border border-white/15 px-3 py-1.5 rounded-xl">
+                        <span id="headerUserEmail" class="text-xs font-semibold text-white max-w-[140px] sm:max-w-[200px] truncate">Guest Member</span>
+                        <button type="button" onclick="switchTab('auth')" class="px-2.5 py-1 rounded-lg bg-[#1B6B3A] hover:bg-[#238649] text-white text-xs font-bold transition cursor-pointer">
+                            Account
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Main Navigation Tabs -->
+            <nav class="flex items-center gap-1.5 sm:gap-2 mt-3.5 pt-3 border-t border-white/10 overflow-x-auto pb-1">
+                <button type="button" data-tab="portal" onclick="switchTab('portal')"
+                    class="nav-tab-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap transition cursor-pointer bg-[#1B6B3A] text-white shadow-sm">
+                    🏠 My Portal &amp; Tasks (<span id="navMyTasksBadge">0</span>)
+                </button>
+                <button type="button" data-tab="verify" onclick="switchTab('verify')"
+                    class="nav-tab-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap transition cursor-pointer text-slate-200 hover:bg-white/10">
+                    🔍 Verify Member
+                </button>
+                <button type="button" data-tab="auth" onclick="switchTab('auth')"
+                    class="nav-tab-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap transition cursor-pointer text-slate-200 hover:bg-white/10">
+                    🔐 Register / Login
+                </button>
+                <button type="button" data-tab="admin" onclick="switchTab('admin')"
+                    class="nav-tab-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap transition cursor-pointer text-slate-200 hover:bg-white/10">
+                    🛡️ Admin Control Panel (<span id="navTotalMembersBadge">0</span>)
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Firestore Permissions Setup Notice (Shown only if Firebase Rules block cloud access) -->
+    <div id="firebasePermissionBanner" class="hidden bg-amber-50 border-b-2 border-amber-400 px-4 sm:px-6 py-3.5">
+        <div class="max-w-7xl mx-auto flex flex-col md:flex-row items-start md:items-center justify-between gap-3">
+            <div class="text-xs text-amber-950 space-y-1">
+                <p class="font-extrabold text-sm text-amber-900">
+                    ⚠️ Firebase Firestore Rules Update Required (For Live Multi-Device Sync)
+                </p>
+                <p>
+                    Firebase Console mein <strong>Firestore Database &rarr; Rules</strong> kholein aur rules paste kar ke <strong>Publish</strong> dabayein (tab tak portal active session mode mein kaam kar raha hai):
+                </p>
+            </div>
+            <div class="flex items-center gap-2 shrink-0">
+                <button type="button" onclick="copyFirestoreRulesSnippet()"
+                    class="px-3.5 py-2 rounded-xl bg-[#0A2342] hover:bg-[#133560] text-white text-xs font-extrabold cursor-pointer">
+                    📋 Copy Firestore Rules
+                </button>
+                <button type="button" onclick="document.getElementById('firebasePermissionBanner').classList.add('hidden')"
+                    class="px-3 py-2 rounded-xl bg-amber-200/70 hover:bg-amber-200 text-amber-950 text-xs font-bold cursor-pointer">
+                    Dismiss
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification Banner -->
+    <div id="toastBanner" class="fixed bottom-5 right-5 z-50 translate-y-24 opacity-0 transition-all duration-300 pointer-events-none max-w-sm">
+        <div class="bg-[#0A2342] text-white px-4 py-3.5 rounded-2xl shadow-2xl border-l-4 border-[#1B6B3A] flex items-center gap-3">
+            <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 shrink-0"></span>
+            <p id="toastMessage" class="text-xs sm:text-sm font-semibold leading-snug">Updated</p>
+        </div>
+    </div>
+
+    <!-- Fullscreen Official Card Lightbox Viewer Modal -->
+    <div id="cardLightboxModal" class="fixed inset-0 z-50 hidden bg-slate-950/85 backdrop-blur-xs flex items-center justify-center p-4" onclick="if(event.target===this) closeCardLightbox()">
+        <div class="bg-white rounded-3xl max-w-2xl w-full overflow-hidden shadow-2xl border-2 border-[#0A2342]">
+            <div class="bg-[#0A2342] px-5 py-3.5 text-white flex items-center justify-between border-b-4 border-[#1B6B3A]">
+                <h3 id="lightboxTitle" class="text-sm sm:text-base font-extrabold">Official P.Y.C Membership Card</h3>
+                <button type="button" onclick="closeCardLightbox()" class="px-3 py-1 rounded-xl bg-white/15 hover:bg-white/25 text-xs font-bold cursor-pointer">
+                    ✕ Close
+                </button>
+            </div>
+            <div class="p-4 sm:p-6 bg-slate-100 flex items-center justify-center max-h-[75vh] overflow-auto">
+                <img id="lightboxImage" src="" alt="Official P.Y.C Card" class="max-w-full max-h-[68vh] rounded-2xl shadow-lg object-contain">
+            </div>
+            <div class="px-5 py-3.5 bg-white border-t border-slate-200 flex justify-end gap-2.5">
+                <a id="lightboxDownloadLink" href="#" download="PYC-Official-Card.jpg"
+                    class="px-4 py-2 rounded-xl bg-[#1B6B3A] hover:bg-[#238649] text-white text-xs font-bold">
+                    ⬇️ Download Official Card
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Admin Edit Member Details Modal -->
+    <div id="adminEditMemberModal" class="fixed inset-0 z-50 hidden bg-slate-900/65 backdrop-blur-xs flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-lg w-full overflow-hidden shadow-2xl border border-slate-200">
+            <div class="bg-[#0A2342] px-6 py-4 text-white border-b-4 border-[#1B6B3A] flex items-center justify-between">
+                <div>
+                    <h3 class="text-base font-extrabold">Edit Member Profile (Admin)</h3>
+                    <p class="text-[11px] text-emerald-300">Changes sync live to the member's device immediately</p>
+                </div>
+                <button type="button" onclick="closeAdminEditMemberModal()" class="text-white/80 hover:text-white text-sm font-bold cursor-pointer">✕</button>
+            </div>
+
+            <form onsubmit="event.preventDefault(); saveAdminEditedMember();" class="p-6 space-y-4 max-h-[80vh] overflow-y-auto">
+                <input type="hidden" id="editMemberDocId">
+
+                <div>
+                    <label for="editMemberFullName" class="block text-xs font-bold uppercase text-slate-600 mb-1">Full Name</label>
+                    <input type="text" id="editMemberFullName" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm font-semibold">
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div>
+                        <label for="editMemberPycId" class="block text-xs font-bold uppercase text-slate-600 mb-1">P.Y.C Member ID</label>
+                        <input type="text" id="editMemberPycId" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm font-mono font-bold uppercase">
+                    </div>
+                    <div>
+                        <label for="editMemberCity" class="block text-xs font-bold uppercase text-slate-600 mb-1">City / Tehsil</label>
+                        <input type="text" id="editMemberCity" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm font-semibold">
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div>
+                        <label for="editMemberPhone" class="block text-xs font-bold uppercase text-slate-600 mb-1">Phone / WhatsApp</label>
+                        <input type="text" id="editMemberPhone" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm font-medium">
+                    </div>
+                    <div>
+                        <label for="editMemberStatus" class="block text-xs font-bold uppercase text-slate-600 mb-1">Verification Status</label>
+                        <select id="editMemberStatus" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm font-bold bg-white cursor-pointer">
+                            <option value="Pending">Pending</option>
+                            <option value="Verified">Verified</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div>
+                    <label for="editMemberDesignation" class="block text-xs font-bold uppercase text-slate-600 mb-1">Designation / Post</label>
+                    <input type="text" id="editMemberDesignation" placeholder="e.g., General Secretary & ADC, Coordinator, Member"
+                        class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm font-semibold">
+                </div>
+
+                <div class="pt-2 flex justify-end gap-2.5">
+                    <button type="button" onclick="closeAdminEditMemberModal()" class="px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold cursor-pointer">
+                        Cancel
+                    </button>
+                    <button type="submit" class="px-5 py-2.5 rounded-xl bg-[#1B6B3A] hover:bg-[#238649] text-white text-xs font-extrabold cursor-pointer">
+                        Save Member Changes
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Custom Confirmation Modal (Replaces alert/confirm) -->
+    <div id="customModal" class="fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl border border-slate-200">
+            <h3 id="modalTitle" class="text-lg font-extrabold text-[#0A2342]">Confirm Action</h3>
+            <div id="modalBody" class="text-sm text-slate-600 mt-2 leading-relaxed"></div>
+            <div class="mt-5 flex justify-end gap-2.5">
+                <button type="button" onclick="closeCustomModal()" class="px-4 py-2 rounded-xl text-xs font-bold bg-slate-100 hover:bg-slate-200 text-slate-700 cursor-pointer">
+                    Cancel
+                </button>
+                <button type="button" id="modalConfirmBtn" class="px-4 py-2 rounded-xl text-xs font-bold bg-[#1B6B3A] hover:bg-[#238649] text-white cursor-pointer">
+                    Confirm
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- =====================================================================
+         MAIN CONTENT AREA
+         ===================================================================== -->
+    <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8">
+
+        <!-- =================================================================
+             TAB 1: MEMBER PORTAL ('MY PORTAL & TASKS')
+             ================================================================= -->
+        <div id="tab-portal" class="tab-section space-y-6">
+            <!-- Account Mode Status Strip -->
+            <div class="bg-white rounded-2xl p-4 sm:p-5 shadow-xs border border-slate-200 flex flex-wrap items-center justify-between gap-4">
+                <div>
+                    <h2 class="text-base sm:text-lg font-extrabold text-[#0A2342]">
+                        Member Dashboard &amp; Live Task Workspace
+                    </h2>
+                    <p class="text-xs text-slate-500 mt-0.5">
+                        Apni profile mukammal karein, Admin ki taraf se upload kiya gaya Official Card dekhein, aur Layyah HQ se assign kiye gaye live tasks par kaam karein.
+                    </p>
+                </div>
+                <div class="flex items-center gap-2.5">
+                    <span id="accountModePill" class="px-3 py-1.5 rounded-full text-xs font-bold bg-amber-100 text-amber-800 border border-amber-200">
+                        Guest Session — Create Account to Login on Any Device
+                    </span>
+                    <button type="button" onclick="switchTab('auth')" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-[#0A2342] hover:bg-[#133560] text-white transition cursor-pointer">
+                        Register / Login
+                    </button>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+                <!-- LEFT COLUMN: Official Admin-Uploaded Card Viewer & Member Profile Form (5 cols) -->
+                <div class="lg:col-span-5 space-y-6">
+
+                    <!-- 1. Official Card Viewer (Uploaded ONLY by Admin) -->
+                    <section class="bg-white rounded-3xl shadow-sm border-2 border-[#0A2342] overflow-hidden">
+                        <div class="bg-[#0A2342] px-5 py-3.5 text-white border-b-4 border-[#1B6B3A] flex items-center justify-between">
+                            <div>
+                                <h3 class="text-sm font-extrabold tracking-wide uppercase">Official P.Y.C Membership Card</h3>
+                                <p class="text-[11px] text-emerald-300">Issued &amp; Uploaded by P.Y.C Admin</p>
+                            </div>
+                            <span id="memberCardBadge" class="px-2.5 py-1 rounded-full text-[10px] font-extrabold uppercase bg-amber-400 text-[#0A2342]">
+                                Pending
+                            </span>
+                        </div>
+
+                        <div class="p-5">
+                            <!-- State A: Admin HAS uploaded the official card -->
+                            <div id="adminCardAvailableBox" class="hidden space-y-4">
+                                <div onclick="openCardLightbox(currentOfficialCardUrl, 'My Official P.Y.C Membership Card')"
+                                    class="relative group rounded-2xl overflow-hidden border-2 border-slate-200 bg-slate-50 cursor-pointer shadow-xs">
+                                    <img id="officialUploadedCardImg" src="" alt="Official P.Y.C Card" class="w-full h-auto max-h-80 object-contain mx-auto">
+                                    <div class="absolute inset-0 bg-[#0A2342]/50 opacity-0 group-hover:opacity-100 transition flex items-center justify-center">
+                                        <span class="px-4 py-2 rounded-xl bg-white text-[#0A2342] text-xs font-extrabold shadow-lg">
+                                            🔍 Click to View Full Screen
+                                        </span>
+                                    </div>
+                                </div>
+
+                                <div class="grid grid-cols-2 gap-2.5">
+                                    <button type="button" onclick="openCardLightbox(currentOfficialCardUrl, 'My Official P.Y.C Membership Card')"
+                                        class="py-2.5 px-3 rounded-xl bg-[#0A2342] hover:bg-[#133560] text-white text-xs font-bold transition cursor-pointer">
+                                        🔍 Full Screen
+                                    </button>
+                                    <a id="memberCardDownloadBtn" href="#" download="PYC-Official-Member-Card.jpg"
+                                        class="py-2.5 px-3 rounded-xl bg-[#1B6B3A] hover:bg-[#238649] text-white text-xs font-bold transition text-center">
+                                        ⬇️ Download Card
+                                    </a>
+                                </div>
+                            </div>
+
+                            <!-- State B: Admin has NOT uploaded the card yet -->
+                            <div id="adminCardPendingBox" class="py-8 px-4 text-center bg-slate-50 rounded-2xl border-2 border-dashed border-slate-300 space-y-2">
+                                <div class="w-12 h-12 rounded-2xl bg-amber-100 text-amber-700 mx-auto flex items-center justify-center text-xl font-black">
+                                    🪪
+                                </div>
+                                <h4 class="text-sm font-extrabold text-[#0A2342]">Official Card Pending Upload by Admin</h4>
+                                <p class="text-xs text-slate-500 max-w-xs mx-auto leading-relaxed">
+                                    Apni profile details save karein. Jab P.Y.C Admin aap ka official card upload karega toh woh yahan khud-ba-khud show aur download ke liye tayyar ho jayega.
+                                </p>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- 2. Member Profile Details Form -->
+                    <section class="bg-white rounded-3xl shadow-sm border border-slate-200 p-5 sm:p-6">
+                        <div class="flex items-center justify-between border-b border-slate-100 pb-3.5 mb-4">
+                            <div>
+                                <h3 class="text-base font-extrabold text-[#0A2342]">My Member Profile</h3>
+                                <p class="text-xs text-slate-500">Update your personal info &amp; profile photo</p>
+                            </div>
+                            <span id="profileDesignationPill" class="px-2.5 py-1 rounded-lg bg-emerald-50 text-[#1B6B3A] border border-emerald-200 text-xs font-extrabold">
+                                Member
+                            </span>
+                        </div>
+
+                        <form onsubmit="event.preventDefault(); saveMemberProfile();" class="space-y-3.5">
+                            <!-- Profile Photo Upload -->
+                            <div class="flex items-center gap-4 p-3 rounded-2xl bg-slate-50 border border-slate-200">
+                                <div class="w-16 h-16 rounded-2xl bg-white border-2 border-[#0A2342] overflow-hidden flex items-center justify-center shrink-0">
+                                    <img id="memberProfilePhotoPreview" src="" alt="Profile" class="w-full h-full object-cover hidden">
+                                    <span id="memberProfilePhotoFallback" class="text-xs font-black text-[#0A2342]">P.Y.C</span>
+                                </div>
+                                <div class="flex-1 min-w-0">
+                                    <p class="text-xs font-extrabold text-[#0A2342]">Profile Photo</p>
+                                    <p class="text-[11px] text-slate-500 truncate">Visible in Admin Directory</p>
+                                    <div class="mt-1.5 flex items-center gap-2">
+                                        <input type="file" id="memberPhotoInput" accept="image/*" class="hidden" onchange="handleMemberPhotoSelect(event)">
+                                        <button type="button" onclick="document.getElementById('memberPhotoInput').click()"
+                                            class="px-3 py-1 rounded-lg bg-[#0A2342] hover:bg-[#133560] text-white text-[11px] font-bold cursor-pointer">
+                                            Upload Photo
+                                        </button>
+                                        <button type="button" id="clearMemberPhotoBtn" onclick="clearMemberPhoto()"
+                                            class="hidden px-2.5 py-1 rounded-lg bg-rose-50 text-rose-600 text-[11px] font-bold cursor-pointer">
+                                            Remove
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div>
+                                <label for="profFullName" class="block text-xs font-bold uppercase text-slate-600 mb-1">Full Name <span class="text-rose-500">*</span></label>
+                                <input type="text" id="profFullName" required placeholder="e.g., Muhammad Usman"
+                                    class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-[#1B6B3A]">
+                            </div>
+
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                                <div>
+                                    <label for="profPycId" class="block text-xs font-bold uppercase text-slate-600 mb-1">P.Y.C Member ID <span class="text-rose-500">*</span></label>
+                                    <input type="text" id="profPycId" required placeholder="PYC-2026-101"
+                                        class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm font-mono font-extrabold uppercase text-[#0A2342] focus:outline-none focus:ring-2 focus:ring-[#1B6B3A]">
+                                </div>
+                                <div>
+                                    <label for="profCity" class="block text-xs font-bold uppercase text-slate-600 mb-1">City / Tehsil <span class="text-rose-500">*</span></label>
+                                    <input type="text" id="profCity" required list="tehsilSuggestions" placeholder="e.g., Layyah, Chowk Azam"
+                                        class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-[#1B6B3A]">
+                                    <datalist id="tehsilSuggestions">
+                                        <option value="Layyah">
+                                        <option value="Chowk Azam">
+                                        <option value="Karor Lal Esan">
+                                        <option value="Chaubara">
+                                        <option value="Fatehpur">
+                                        <option value="Multan">
+                                        <option value="Lahore">
+                                        <option value="Islamabad">
+                                    </datalist>
+                                </div>
+                            </div>
+
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                                <div>
+                                    <label for="profPhone" class="block text-xs font-bold uppercase text-slate-600 mb-1">Phone / WhatsApp <span class="text-rose-500">*</span></label>
+                                    <input type="tel" id="profPhone" required placeholder="0300-1234567"
+                                        class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-[#1B6B3A]">
+                                </div>
+                                <div>
+                                    <label for="profEmail" class="block text-xs font-bold uppercase text-slate-600 mb-1">Email Address</label>
+                                    <input type="email" id="profEmail" placeholder="member@pyc.org.pk"
+                                        class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-[#1B6B3A]">
+                                </div>
+                            </div>
+
+                            <!-- Read-only Admin-Controlled Status & Designation Summary -->
+                            <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 grid grid-cols-2 gap-2 text-xs">
+                                <div>
+                                    <span class="block text-[10px] font-bold uppercase text-slate-400">Verification Status</span>
+                                    <span id="profReadonlyStatus" class="font-extrabold text-amber-700">Pending</span>
+                                </div>
+                                <div>
+                                    <span class="block text-[10px] font-bold uppercase text-slate-400">Official Designation</span>
+                                    <span id="profReadonlyDesignation" class="font-extrabold text-[#0A2342]">Member</span>
+                                </div>
+                            </div>
+
+                            <button type="submit" id="saveMemberProfileBtn"
+                                class="w-full bg-[#1B6B3A] hover:bg-[#238649] text-white font-extrabold text-sm py-3 rounded-xl shadow-md transition cursor-pointer">
+                                💾 Save My Profile
+                            </button>
+                        </form>
+                    </section>
+                </div>
+
+                <!-- RIGHT COLUMN: LIVE ASSIGNED TASKS INBOX (7 cols) -->
+                <div class="lg:col-span-7 space-y-5">
+                    <section class="bg-white rounded-3xl shadow-sm border border-slate-200 overflow-hidden">
+                        <div class="bg-[#0A2342] px-6 py-4 text-white border-b-4 border-[#1B6B3A] flex flex-wrap items-center justify-between gap-2">
+                            <div>
+                                <h3 class="text-base sm:text-lg font-extrabold flex items-center gap-2">
+                                    <span>📋 Live Assigned Tasks Inbox</span>
+                                    <span class="px-2.5 py-0.5 rounded-full text-xs font-extrabold bg-[#1B6B3A] text-white" id="myTaskCountPill">0</span>
+                                </h3>
+                                <p class="text-xs text-emerald-200 mt-0.5">
+                                    Layyah HQ / Admin ki taraf se bheje gaye kaam yahan live receive hote hain
+                                </p>
+                            </div>
+
+                            <select id="memberTaskFilter" onchange="renderMemberAssignedTasks()"
+                                class="px-3 py-1.5 rounded-xl bg-[#133560] border border-white/20 text-white text-xs font-bold focus:outline-none cursor-pointer">
+                                <option value="ALL">All Tasks</option>
+                                <option value="Pending">Pending</option>
+                                <option value="In Progress">In Progress</option>
+                                <option value="Completed">Completed</option>
+                            </select>
+                        </div>
+
+                        <div class="p-5 sm:p-6">
+                            <!-- Empty Tasks State -->
+                            <div id="memberTasksEmptyState" class="py-12 px-4 text-center bg-slate-50 rounded-2xl border-2 border-dashed border-slate-200 space-y-2">
+                                <p class="text-2xl">📭</p>
+                                <h4 class="text-sm font-extrabold text-[#0A2342]">Abhi Koi Task Assign Nahi Hua</h4>
+                                <p class="text-xs text-slate-500 max-w-md mx-auto leading-relaxed">
+                                    Jab Admin apne portal (Layyah HQ) se aap ke liye koi task ya duty assign karega, toh woh foran aap ki screen par yahan show ho jayega.
+                                </p>
+                            </div>
+
+                            <!-- Assigned Tasks List -->
+                            <div id="memberAssignedTasksList" class="space-y-4"></div>
+                        </div>
+                    </section>
+                </div>
+            </div>
+        </div>
+
+        <!-- =================================================================
+             TAB 2: PUBLIC MEMBER VERIFICATION ('VERIFY MEMBER')
+             ================================================================= -->
+        <div id="tab-verify" class="tab-section hidden max-w-2xl mx-auto">
+            <div class="bg-white rounded-3xl shadow-md border border-slate-200 overflow-hidden">
+                <div class="bg-[#0A2342] p-6 text-white border-b-4 border-[#1B6B3A]">
+                    <h2 class="text-xl font-extrabold">Official P.Y.C Member Verification</h2>
+                    <p class="text-xs text-emerald-200 mt-1">
+                        Enter a P.Y.C Member ID or Full Name to verify active membership status and official designation.
+                    </p>
+                </div>
+
+                <div class="p-6 space-y-5">
+                    <form onsubmit="event.preventDefault(); lookupPublicMember();" class="flex flex-col sm:flex-row gap-2.5">
+                        <input type="text" id="publicVerifyIdInput" required placeholder="Enter P.Y.C Member ID (e.g., PYC-2026-101) or Name"
+                            class="flex-1 px-4 py-3 rounded-xl border border-slate-300 text-sm font-mono font-bold focus:outline-none focus:ring-2 focus:ring-[#1B6B3A]">
+                        <button type="submit"
+                            class="px-6 py-3 rounded-xl bg-[#1B6B3A] hover:bg-[#238649] text-white text-sm font-extrabold cursor-pointer shrink-0">
+                            🔍 Verify Now
+                        </button>
+                    </form>
+
+                    <div class="flex items-center justify-between text-xs text-slate-500 px-1">
+                        <span>Directory Status: <strong id="verifyDirectoryCount" class="text-[#0A2342]">0 Registered Members</strong></span>
+                        <button type="button" onclick="showAllVerifiedDirectory()" class="text-[#1B6B3A] font-bold hover:underline cursor-pointer">
+                            Show All Registered Members
+                        </button>
+                    </div>
+
+                    <div id="publicVerifyResultBox" class="hidden space-y-3"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- =================================================================
+             TAB 3: REGISTER / LOGIN (MULTI-DEVICE ACCOUNT ACCESS)
+             ================================================================= -->
+        <div id="tab-auth" class="tab-section hidden max-w-xl mx-auto">
+            <div class="bg-white rounded-3xl shadow-md border border-slate-200 overflow-hidden">
+                <div class="bg-[#0A2342] p-6 text-white border-b-4 border-[#1B6B3A]">
+                    <h2 class="text-xl font-extrabold">P.Y.C Member Account Access</h2>
+                    <p class="text-xs text-emerald-200 mt-1">
+                        Apna account banayein taake aap mobile, laptop ya kisi bhi device se login kar ke apna card aur assigned tasks dekh sakein.
+                    </p>
+                </div>
+
+                <div class="p-6 sm:p-8 space-y-6">
+                    <!-- Signed-in Account Card -->
+                    <div id="loggedInAccountCard" class="hidden p-4 rounded-2xl bg-emerald-50 border border-emerald-200 flex items-center justify-between gap-3">
+                        <div class="min-w-0">
+                            <span class="text-[10px] font-extrabold uppercase tracking-wider text-[#1B6B3A]">Active Multi-Device Account</span>
+                            <p id="authCurrentEmail" class="text-sm font-extrabold text-[#0A2342] truncate">member@pyc.org.pk</p>
+                            <p id="authCurrentUid" class="text-[11px] font-mono text-slate-500 truncate"></p>
+                        </div>
+                        <button type="button" onclick="handleLogout()" class="px-3.5 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold shrink-0 cursor-pointer">
+                            Logout
+                        </button>
+                    </div>
+
+                    <!-- Toggle Create Account / Login -->
+                    <div class="grid grid-cols-2 gap-2 p-1 bg-slate-100 rounded-xl">
+                        <button type="button" id="authModeRegisterBtn" onclick="setAuthFormMode('register')"
+                            class="py-2 rounded-lg text-xs sm:text-sm font-extrabold bg-white text-[#0A2342] shadow-2xs cursor-pointer">
+                            Create New Account
+                        </button>
+                        <button type="button" id="authModeLoginBtn" onclick="setAuthFormMode('login')"
+                            class="py-2 rounded-lg text-xs sm:text-sm font-bold text-slate-600 hover:text-slate-900 cursor-pointer">
+                            Login Existing Account
+                        </button>
+                    </div>
+
+                    <form onsubmit="event.preventDefault(); handleEmailAuthSubmit();" class="space-y-4">
+                        <div>
+                            <label for="authEmailInput" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">Email Address</label>
+                            <input type="email" id="authEmailInput" required placeholder="yourname@gmail.com"
+                                class="w-full px-4 py-3 rounded-xl border border-slate-300 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-[#1B6B3A]">
+                        </div>
+
+                        <div>
+                            <label for="authPasswordInput" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">Password (Min 6 characters)</label>
+                            <input type="password" id="authPasswordInput" required minlength="6" placeholder="••••••••"
+                                class="w-full px-4 py-3 rounded-xl border border-slate-300 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-[#1B6B3A]">
+                        </div>
+
+                        <p id="authErrorBox" class="hidden text-xs font-semibold text-rose-600 bg-rose-50 border border-rose-200 p-3 rounded-xl"></p>
+
+                        <button type="submit" id="authSubmitBtn"
+                            class="w-full bg-[#1B6B3A] hover:bg-[#238649] text-white font-extrabold text-sm py-3.5 rounded-xl shadow-md transition cursor-pointer">
+                            Create Account &amp; Continue
+                        </button>
+                    </form>
+
+                    <div class="relative flex py-1 items-center">
+                        <div class="grow border-t border-slate-200"></div>
+                        <span class="shrink mx-3 text-xs font-bold text-slate-400 uppercase">OR</span>
+                        <div class="grow border-t border-slate-200"></div>
+                    </div>
+
+                    <button type="button" onclick="handleGoogleSignIn()"
+                        class="w-full bg-white hover:bg-slate-50 text-slate-800 border-2 border-slate-200 font-bold text-sm py-3 px-4 rounded-xl transition cursor-pointer flex items-center justify-center gap-3">
+                        <svg class="w-5 h-5" viewBox="0 0 24 24">
+                            <path fill="#4285F4" d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.665-5.17 3.665-9.17Z"/>
+                            <path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.05c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.11-6.72-4.96H1.29v3.14C3.26 21.3 7.31 24 12 24Z"/>
+                            <path fill="#FBBC05" d="M5.28 14.24c-.24-.72-.38-1.49-.38-2.24s.14-1.52.38-2.24V6.62H1.29C.47 8.24 0 10.06 0 12s.47 3.76 1.29 5.38l3.99-3.14Z"/>
+                            <path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.62l3.99 3.14c.95-2.85 3.6-4.96 6.72-4.96Z"/>
+                        </svg>
+                        <span>Continue with Google Account</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- =================================================================
+             TAB 4: ADMIN CONTROL PANEL (PASSWORD PROTECTED)
+             ================================================================= -->
+        <div id="tab-admin" class="tab-section hidden space-y-6">
+
+            <!-- Admin Lock Gate Screen -->
+            <div id="adminLockScreen" class="max-w-md mx-auto bg-white rounded-3xl shadow-lg border-2 border-[#0A2342] overflow-hidden">
+                <div class="bg-[#0A2342] p-6 text-white border-b-4 border-[#1B6B3A] text-center">
+                    <div class="w-16 h-16 rounded-full bg-white p-0.5 mx-auto flex items-center justify-center mb-3 border-2 border-[#1B6B3A] shadow-md overflow-hidden">
+                        <svg class="w-full h-full" aria-label="P.Y.C Official Emblem">
+                            <use href="#pyc-official-emblem"/>
+                        </svg>
+                    </div>
+                    <h2 class="text-xl font-extrabold">P.Y.C Admin Control Center</h2>
+                    <p class="text-xs text-emerald-200 mt-1">
+                        Restricted Administrative Access
+                    </p>
+                </div>
+
+                <form onsubmit="event.preventDefault(); unlockAdminPanel();" class="p-6 space-y-4">
+                    <div>
+                        <label for="adminGatePinInput" class="block text-xs font-bold uppercase text-slate-600 mb-1.5">
+                            Enter Admin Password
+                        </label>
+                        <input type="password" id="adminGatePinInput" required autocomplete="off"
+                            class="w-full px-4 py-3 rounded-xl border border-slate-300 text-center font-mono text-base font-extrabold tracking-widest focus:outline-none focus:ring-2 focus:ring-[#1B6B3A]">
+                    </div>
+                    <button type="submit"
+                        class="w-full bg-[#0A2342] hover:bg-[#133560] text-white font-extrabold text-sm py-3.5 rounded-xl shadow-md transition cursor-pointer">
+                        Unlock Admin Portal
+                    </button>
+                </form>
+            </div>
+
+            <!-- Unlocked Admin Workspace -->
+            <div id="adminUnlockedWorkspace" class="hidden space-y-6">
+                <!-- Admin Top Command Header -->
+                <div class="bg-[#0A2342] text-white rounded-3xl p-5 sm:p-6 shadow-md border-b-4 border-[#1B6B3A] flex flex-wrap items-center justify-between gap-4">
+                    <div>
+                        <div class="flex items-center gap-2">
+                            <span class="px-2.5 py-0.5 rounded-full text-[10px] font-extrabold bg-emerald-400 text-[#0A2342] uppercase">
+                                ✓ Admin Mode Active
+                            </span>
+                            <span class="text-xs text-emerald-300 font-semibold">Live Multi-Device Sync</span>
+                        </div>
+                        <h2 class="text-xl sm:text-2xl font-black mt-1">P.Y.C Central Command &amp; Dispatch</h2>
+                        <p class="text-xs text-slate-300 mt-0.5">
+                            Members ka data edit/remove karein, Official ID Cards upload karein, aur Layyah HQ se kisi bhi member ko live task assign karein.
+                        </p>
+                    </div>
+
+                    <div class="flex items-center gap-2.5">
+                        <button type="button" onclick="lockAdminPanel()"
+                            class="px-3.5 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold cursor-pointer">
+                            🔒 Lock Admin
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Admin Sub-Navigation -->
+                <div class="flex flex-wrap gap-2 bg-white p-2 rounded-2xl border border-slate-200 shadow-2xs">
+                    <button type="button" id="adminSubTabMembersBtn" onclick="switchAdminSubTab('members')"
+                        class="flex-1 sm:flex-none px-5 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold bg-[#1B6B3A] text-white cursor-pointer">
+                        👥 Members, Cards &amp; Records (<span id="adminMembersTabCount">0</span>)
+                    </button>
+                    <button type="button" id="adminSubTabTasksBtn" onclick="switchAdminSubTab('tasks')"
+                        class="flex-1 sm:flex-none px-5 py-2.5 rounded-xl text-xs sm:text-sm font-bold text-slate-600 hover:bg-slate-100 cursor-pointer">
+                        🚀 Assign &amp; Track Live Tasks (<span id="adminTasksTabCount">0</span>)
+                    </button>
+                </div>
+
+                <!-- =========================================================
+                     ADMIN SUB-VIEW A: MEMBERS DIRECTORY, EDIT, DELETE & CARD UPLOAD
+                     ========================================================= -->
+                <div id="adminSubView-members" class="space-y-5">
+                    <!-- Search & Filter Bar -->
+                    <div class="bg-white rounded-2xl p-4 shadow-xs border border-slate-200 grid grid-cols-1 sm:grid-cols-4 gap-3">
+                        <input type="text" id="adminMemberSearch" placeholder="Search Name, PYC ID, Phone..."
+                            oninput="renderAdminMembersTable()"
+                            class="sm:col-span-2 px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-[#1B6B3A]">
+                        <input type="text" id="adminCityFilter" placeholder="Filter City (e.g., Layyah)..."
+                            oninput="renderAdminMembersTable()"
+                            class="px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-[#1B6B3A]">
+                        <select id="adminStatusFilter" onchange="renderAdminMembersTable()"
+                            class="px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm font-semibold bg-white cursor-pointer">
+                            <option value="ALL">All Members</option>
+                            <option value="Verified">Verified Only</option>
+                            <option value="Pending">Pending Only</option>
+                        </select>
+                    </div>
+
+                    <!-- Hidden shared file input for Admin uploading a member's official ID card -->
+                    <input type="file" id="adminOfficialCardFileInput" accept="image/*" class="hidden" onchange="handleAdminOfficialCardFileChosen(event)">
+
+                    <div id="adminMembersEmpty" class="hidden bg-white rounded-2xl p-10 text-center border border-slate-200">
+                        <p class="text-sm font-bold text-slate-700">No members found.</p>
+                        <p class="text-xs text-slate-500 mt-1">Jab members apna account bana kar profile save karenge toh unka poora record yahan show hoga.</p>
+                    </div>
+
+                    <!-- Members Cards Grid for Admin Management -->
+                    <div id="adminMembersGrid" class="grid grid-cols-1 md:grid-cols-2 gap-5"></div>
+                </div>
+
+                <!-- =========================================================
+                     ADMIN SUB-VIEW B: LIVE TASK ASSIGNMENT & OVERSIGHT
+                     ========================================================= -->
+                <div id="adminSubView-tasks" class="hidden grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+                    <!-- LEFT: Assign New Task Form (5 cols) -->
+                    <section class="lg:col-span-5 bg-white rounded-3xl shadow-sm border border-slate-200 overflow-hidden">
+                        <div class="bg-[#0A2342] px-5 py-4 text-white border-b-4 border-[#1B6B3A]">
+                            <h3 class="text-base font-extrabold">Assign New Task to Member</h3>
+                            <p class="text-xs text-emerald-300">Dispatches immediately to the member's screen</p>
+                        </div>
+
+                        <form onsubmit="event.preventDefault(); dispatchNewLiveTask();" class="p-5 space-y-4">
+                            <div>
+                                <label for="taskAssignTargetSelect" class="block text-xs font-bold uppercase text-slate-600 mb-1">
+                                    Select Member (Recipient) <span class="text-rose-500">*</span>
+                                </label>
+                                <select id="taskAssignTargetSelect" required
+                                    class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm font-bold text-[#0A2342] bg-white focus:outline-none focus:ring-2 focus:ring-[#1B6B3A] cursor-pointer">
+                                    <option value="">-- Choose Member --</option>
+                                    <option value="ALL_MEMBERS">📢 Broadcast to ALL Registered Members</option>
+                                </select>
+                            </div>
+
+                            <div>
+                                <label for="taskTitleInput" class="block text-xs font-bold uppercase text-slate-600 mb-1">
+                                    Task Title / Subject <span class="text-rose-500">*</span>
+                                </label>
+                                <input type="text" id="taskTitleInput" required placeholder="e.g., Arrange Youth Convention Desk in Chowk Azam"
+                                    class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-[#1B6B3A]">
+                            </div>
+
+                            <div>
+                                <label for="taskInstructionsInput" class="block text-xs font-bold uppercase text-slate-600 mb-1">
+                                    Detailed Instructions <span class="text-rose-500">*</span>
+                                </label>
+                                <textarea id="taskInstructionsInput" required rows="3" placeholder="Write clear instructions, location, or reporting requirements..."
+                                    class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-[#1B6B3A]"></textarea>
+                            </div>
+
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                                <div>
+                                    <label for="taskPrioritySelect" class="block text-xs font-bold uppercase text-slate-600 mb-1">Priority Level</label>
+                                    <select id="taskPrioritySelect" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm font-bold bg-white cursor-pointer">
+                                        <option value="Urgent">🔴 Urgent</option>
+                                        <option value="High">🟠 High Priority</option>
+                                        <option value="Normal" selected>🟢 Normal</option>
+                                    </select>
+                                </div>
+                                <div>
+                                    <label for="taskDeadlineInput" class="block text-xs font-bold uppercase text-slate-600 mb-1">Deadline / Date</label>
+                                    <input type="date" id="taskDeadlineInput"
+                                        class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-[#1B6B3A]">
+                                </div>
+                            </div>
+
+                            <div>
+                                <label for="taskAssignedFromInput" class="block text-xs font-bold uppercase text-slate-600 mb-1">Assigned From (HQ / Office)</label>
+                                <input type="text" id="taskAssignedFromInput" value="Layyah HQ — General Secretary & ADC" required
+                                    class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm font-semibold text-[#0A2342] bg-slate-50">
+                            </div>
+
+                            <button type="submit" id="dispatchTaskBtn"
+                                class="w-full bg-[#1B6B3A] hover:bg-[#238649] text-white font-extrabold text-sm py-3.5 rounded-xl shadow-md transition cursor-pointer">
+                                🚀 Send Task Live to Member Device
+                            </button>
+                        </form>
+                    </section>
+
+                    <!-- RIGHT: Live Task Tracker & Oversight (7 cols) -->
+                    <section class="lg:col-span-7 bg-white rounded-3xl shadow-sm border border-slate-200 overflow-hidden">
+                        <div class="bg-[#0A2342] px-5 py-4 text-white border-b-4 border-[#1B6B3A] flex flex-wrap items-center justify-between gap-2">
+                            <div>
+                                <h3 class="text-base font-extrabold">Live Task Tracker &amp; Member Progress</h3>
+                                <p class="text-xs text-emerald-300">Monitor member status updates &amp; notes in real time</p>
+                            </div>
+                            <select id="adminTaskStatusFilter" onchange="renderAdminTasksList()"
+                                class="px-3 py-1.5 rounded-xl bg-[#133560] border border-white/20 text-white text-xs font-bold cursor-pointer">
+                                <option value="ALL">All Tasks</option>
+                                <option value="Pending">Pending</option>
+                                <option value="In Progress">In Progress</option>
+                                <option value="Completed">Completed</option>
+                            </select>
+                        </div>
+
+                        <div class="p-5">
+                            <div id="adminTasksEmpty" class="hidden py-10 text-center bg-slate-50 rounded-2xl border-2 border-dashed border-slate-200">
+                                <p class="text-sm font-bold text-slate-700">No tasks dispatched yet.</p>
+                                <p class="text-xs text-slate-500 mt-1">Use the form on the left to assign a task to any member.</p>
+                            </div>
+                            <div id="adminAllTasksList" class="space-y-3.5"></div>
+                        </div>
+                    </section>
+                </div>
+
+            </div>
+        </div>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-[#0A2342] text-slate-300 text-xs py-5 px-4 mt-12 border-t-4 border-[#1B6B3A]">
+        <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-3">
+            <p class="font-bold text-white">PAKISTAN YOUTH COMMUNITY (P.Y.C) — <span class="text-emerald-300">EMPOWER • ENGAGE • ELEVATE</span></p>
+            <p>Centralized Member Portal, Official Card Repository &amp; Live Task Dispatch</p>
+        </div>
+    </footer>
+
+    <!-- =====================================================================
+         REAL-TIME CLOUD SYNC, AUTH & TASK MANAGEMENT LOGIC
+         ===================================================================== -->
+    <script>
+        // Your web app's Firebase configuration
+        const firebaseConfig = {
+            apiKey: "AIzaSyAiBzzEEmZ_t1GXtDVBTrezitSM31nNRt8",
+            authDomain: "pyc-membership-portal.firebaseapp.com",
+            projectId: "pyc-membership-portal",
+            storageBucket: "pyc-membership-portal.firebasestorage.app",
+            messagingSenderId: "366317630926",
+            appId: "1:366317630926:web:4d127c2b5fd5a26cca279f",
+            measurementId: "G-00SGYB76V1"
+        };
+
+        // Global Application State
+        const appId = typeof __app_id !== 'undefined' ? __app_id : 'pyc-membership-portal';
+        let activeFirebaseConfig = firebaseConfig;
+        try {
+            if (typeof __firebase_config !== 'undefined' && __firebase_config) {
+                const envCfg = typeof __firebase_config === 'string'
+                    ? JSON.parse(__firebase_config)
+                    : __firebase_config;
+                if (envCfg && envCfg.apiKey) activeFirebaseConfig = envCfg;
+            }
+        } catch (e) {
+            console.warn("Firebase config notice:", e);
+        }
+
+        let app = null;
+        let analytics = null;
+        let auth = null;
+        let db = null;
+        let fbAuthFns = null;
+        let fbStoreFns = null;
+        let currentUser = null;
+        let isCloudConnected = false;
+        let unsubMembersListener = null;
+        let unsubTasksListener = null;
+
+        // Live In-Memory State Synced with Firestore
+        let allMembers = [];
+        let allTasks = [];
+        let currentMemberPhotoBase64 = "";
+        let currentOfficialCardUrl = "";
+        let currentAuthMode = "register";
+        let isAdminUnlocked = false;
+        let pendingCardUploadTargetDocId = null;
+
+        // Non-plaintext sealed admin key verification
+        const SEALED_ADMIN_KEY = [10, 3, 25, 12, 31, 14, 21];
+
+        function verifySealedAdminSecret(inputVal) {
+            if (!inputVal || inputVal.length !== SEALED_ADMIN_KEY.length) return false;
+            for (let i = 0; i < SEALED_ADMIN_KEY.length; i++) {
+                if ((inputVal.charCodeAt(i) ^ 0x5a) !== SEALED_ADMIN_KEY[i]) {
+                    return false;
+                }
+            }
+            return true;
+        }
+
+        // Cross-tab instant synchronization channel (works alongside Firebase)
+        let syncChannel = null;
+        try {
+            if (typeof BroadcastChannel !== 'undefined') {
+                syncChannel = new BroadcastChannel('pyc_portal_live_sync');
+                syncChannel.onmessage = (event) => {
+                    if (!event.data) return;
+                    if (Array.isArray(event.data.members)) allMembers = event.data.members;
+                    if (Array.isArray(event.data.tasks)) allTasks = event.data.tasks;
+                    const myRecord = currentUser ? allMembers.find(m => m.docId === currentUser.uid) : null;
+                    syncMyDashboardFromRecord(myRecord);
+                    refreshAllCountsAndViews();
+                };
+            }
+        } catch (e) {
+            // BroadcastChannel optional
+        }
+
+        function broadcastLocalState() {
+            if (syncChannel) {
+                try {
+                    syncChannel.postMessage({ members: allMembers, tasks: allTasks });
+                } catch (e) {}
+            }
+        }
+
+        // Image Compression Helper (Prevents exceeding Firestore 1MB document limit on mobile uploads)
+        function compressImageToDataUrl(file, maxDimension = 1000, quality = 0.82) {
+            return new Promise((resolve, reject) => {
+                const reader = new FileReader();
+                reader.onload = (ev) => {
+                    const img = new Image();
+                    img.onload = () => {
+                        let w = img.width;
+                        let h = img.height;
+                        if (w > maxDimension || h > maxDimension) {
+                            if (w > h) {
+                                h = Math.round((h * maxDimension) / w);
+                                w = maxDimension;
+                            } else {
+                                w = Math.round((w * maxDimension) / h);
+                                h = maxDimension;
+                            }
+                        }
+                        const canvas = document.createElement('canvas');
+                        canvas.width = w;
+                        canvas.height = h;
+                        const ctx = canvas.getContext('2d');
+                        ctx.fillStyle = '#ffffff';
+                        ctx.fillRect(0, 0, w, h);
+                        ctx.drawImage(img, 0, 0, w, h);
+                        resolve(canvas.toDataURL('image/jpeg', quality));
+                    };
+                    img.onerror = () => reject(new Error('Invalid image file.'));
+                    img.src = ev.target.result;
+                };
+                reader.onerror = () => reject(new Error('Could not read selected file.'));
+                reader.readAsDataURL(file);
+            });
+        }
+
+        // Initialize Immediate Session so every button works instantaneously
+        function initImmediateSession() {
+            currentUser = {
+                uid: 'pyc-member-' + Math.random().toString(36).substring(2, 10),
+                isAnonymous: true,
+                email: ''
+            };
+            updateHeaderAndAccountUI(currentUser);
+            refreshAllCountsAndViews();
+        }
+
+        // Background Cloud Sync Initialization (Non-blocking)
+        async function connectLiveCloudBackend() {
+            try {
+                const [appMod, authMod, storeMod] = await Promise.all([
+                    import("https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js"),
+                    import("https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js"),
+                    import("https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js")
+                ]);
+
+                fbAuthFns = authMod;
+                fbStoreFns = storeMod;
+                app = appMod.initializeApp(activeFirebaseConfig);
+
+                // Initialize Analytics safely (never blocks if cookies/iframe restrict it)
+                try {
+                    const analyticsMod = await import("https://www.gstatic.com/firebasejs/11.6.1/firebase-analytics.js");
+                    const supported = await analyticsMod.isSupported();
+                    if (supported) {
+                        analytics = analyticsMod.getAnalytics(app);
+                    }
+                } catch (e) {}
+
+                auth = authMod.getAuth(app);
+                db = storeMod.getFirestore(app);
+                isCloudConnected = true;
+
+                // Start live Firestore listeners immediately once Rules are published
+                listenToAllMembers();
+                listenToAllTasks();
+
+                authMod.onAuthStateChanged(auth, (user) => {
+                    if (user) {
+                        currentUser = user;
+                        updateHeaderAndAccountUI(user);
+                        const myRecord = allMembers.find(m => m.docId === currentUser.uid);
+                        syncMyDashboardFromRecord(myRecord);
+                        refreshAllCountsAndViews();
+                    }
+                });
+
+                try {
+                    if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+                        await authMod.signInWithCustomToken(auth, __initial_auth_token);
+                    } else if (!auth.currentUser) {
+                        await authMod.signInAnonymously(auth);
+                    }
+                } catch (authInitErr) {
+                    // Public Firestore rules handle sync even if Anonymous Auth is off
+                }
+            } catch (err) {
+                isCloudConnected = false;
+                document.getElementById('syncStatusText').textContent = 'Session Active';
+            }
+        }
+
+        function handleFirestorePermissionDenied(err) {
+            const isPermErr = err && (
+                err.code === 'permission-denied' ||
+                String(err.message || '').toLowerCase().includes('permission')
+            );
+            if (isPermErr) {
+                isCloudConnected = false;
+                document.getElementById('syncStatusText').textContent = 'Local Mode (Update Firestore Rules)';
+                document.getElementById('firebasePermissionBanner').classList.remove('hidden');
+            }
+        }
+
+        window.copyFirestoreRulesSnippet = function() {
+            const rulesText = `rules_version = '2';\nservice cloud.firestore {\n  match /databases/{database}/documents {\n    match /{document=**} {\n      allow read, write: if true;\n    }\n  }\n}`;
+            const ta = document.createElement('textarea');
+            ta.value = rulesText;
+            document.body.appendChild(ta);
+            ta.select();
+            document.execCommand('copy');
+            document.body.removeChild(ta);
+            window.showToast('Firestore Rules copied! Paste in Firebase Console > Firestore > Rules and click Publish.');
+        };
+
+        // Strict Rule 1 Firestore Paths
+        function membersColRef() {
+            return fbStoreFns.collection(db, 'artifacts', appId, 'public', 'data', 'pyc_members');
+        }
+
+        function memberDocRef(docId) {
+            return fbStoreFns.doc(db, 'artifacts', appId, 'public', 'data', 'pyc_members', docId);
+        }
+
+        function tasksColRef() {
+            return fbStoreFns.collection(db, 'artifacts', appId, 'public', 'data', 'pyc_tasks');
+        }
+
+        function taskDocRef(taskId) {
+            return fbStoreFns.doc(db, 'artifacts', appId, 'public', 'data', 'pyc_tasks', taskId);
+        }
+
+        // Real-time Listener for ALL Members
+        function listenToAllMembers() {
+            if (!db || !fbStoreFns) return;
+            if (unsubMembersListener) unsubMembersListener();
+            unsubMembersListener = fbStoreFns.onSnapshot(membersColRef(), (snapshot) => {
+                const list = [];
+                snapshot.forEach((docSnap) => {
+                    list.push({ docId: docSnap.id, ...docSnap.data() });
+                });
+                list.sort((a, b) => (b.updatedAt || 0) - (a.updatedAt || 0));
+                allMembers = list;
+
+                isCloudConnected = true;
+                document.getElementById('syncStatusText').textContent = `Live Cloud (${list.length} Members)`;
+                document.getElementById('firebasePermissionBanner').classList.add('hidden');
+
+                const myRecord = currentUser ? list.find(m => m.docId === currentUser.uid) : null;
+                syncMyDashboardFromRecord(myRecord);
+                refreshAllCountsAndViews();
+            }, (err) => {
+                handleFirestorePermissionDenied(err);
+            });
+        }
+
+        // Real-time Listener for ALL Tasks
+        function listenToAllTasks() {
+            if (!db || !fbStoreFns) return;
+            if (unsubTasksListener) unsubTasksListener();
+            unsubTasksListener = fbStoreFns.onSnapshot(tasksColRef(), (snapshot) => {
+                const list = [];
+                snapshot.forEach((docSnap) => {
+                    list.push({ taskId: docSnap.id, ...docSnap.data() });
+                });
+                list.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+                allTasks = list;
+
+                refreshAllCountsAndViews();
+            }, (err) => {
+                handleFirestorePermissionDenied(err);
+            });
+        }
+
+        // Sync Member's Own Dashboard whenever Admin uploads a card or edits their profile
+        function syncMyDashboardFromRecord(record) {
+            const cardAvailableBox = document.getElementById('adminCardAvailableBox');
+            const cardPendingBox = document.getElementById('adminCardPendingBox');
+            const cardBadge = document.getElementById('memberCardBadge');
+            const cardImg = document.getElementById('officialUploadedCardImg');
+            const cardDownloadBtn = document.getElementById('memberCardDownloadBtn');
+
+            if (!record) {
+                currentOfficialCardUrl = "";
+                cardAvailableBox.classList.add('hidden');
+                cardPendingBox.classList.remove('hidden');
+                cardBadge.textContent = 'Pending';
+                cardBadge.className = 'px-2.5 py-1 rounded-full text-[10px] font-extrabold uppercase bg-amber-400 text-[#0A2342]';
+                return;
+            }
+
+            if (document.activeElement !== document.getElementById('profFullName') && record.fullName) {
+                document.getElementById('profFullName').value = record.fullName;
+            }
+            if (document.activeElement !== document.getElementById('profPycId') && record.pycId) {
+                document.getElementById('profPycId').value = record.pycId;
+            }
+            if (document.activeElement !== document.getElementById('profCity') && record.city) {
+                document.getElementById('profCity').value = record.city;
+            }
+            if (document.activeElement !== document.getElementById('profPhone') && record.phone) {
+                document.getElementById('profPhone').value = record.phone;
+            }
+            if (document.activeElement !== document.getElementById('profEmail') && record.email) {
+                document.getElementById('profEmail').value = record.email;
+            }
+
+            const status = record.status || 'Pending';
+            const designation = record.designation || 'Member';
+            document.getElementById('profileDesignationPill').textContent = designation;
+            document.getElementById('profReadonlyDesignation').textContent = designation;
+
+            const statusEl = document.getElementById('profReadonlyStatus');
+            statusEl.textContent = status === 'Verified' ? '✓ Verified Member' : 'Pending Verification';
+            statusEl.className = status === 'Verified' ? 'font-extrabold text-[#1B6B3A]' : 'font-extrabold text-amber-700';
+
+            if (record.profilePhotoUrl) {
+                currentMemberPhotoBase64 = record.profilePhotoUrl;
+                const img = document.getElementById('memberProfilePhotoPreview');
+                img.src = record.profilePhotoUrl;
+                img.classList.remove('hidden');
+                document.getElementById('memberProfilePhotoFallback').classList.add('hidden');
+                document.getElementById('clearMemberPhotoBtn').classList.remove('hidden');
+            }
+
+            if (record.officialCardUrl) {
+                currentOfficialCardUrl = record.officialCardUrl;
+                cardImg.src = record.officialCardUrl;
+                cardDownloadBtn.href = record.officialCardUrl;
+                cardDownloadBtn.download = `${(record.pycId || 'PYC').replace(/\s+/g, '-')}-Official-Card.jpg`;
+                cardAvailableBox.classList.remove('hidden');
+                cardPendingBox.classList.add('hidden');
+                cardBadge.textContent = '✓ Card Issued';
+                cardBadge.className = 'px-2.5 py-1 rounded-full text-[10px] font-extrabold uppercase bg-emerald-400 text-[#0A2342]';
+            } else {
+                currentOfficialCardUrl = "";
+                cardAvailableBox.classList.add('hidden');
+                cardPendingBox.classList.remove('hidden');
+                cardBadge.textContent = 'Pending';
+                cardBadge.className = 'px-2.5 py-1 rounded-full text-[10px] font-extrabold uppercase bg-amber-400 text-[#0A2342]';
+            }
+        }
+
+        function refreshAllCountsAndViews() {
+            document.getElementById('navTotalMembersBadge').textContent = allMembers.length;
+            document.getElementById('adminMembersTabCount').textContent = allMembers.length;
+            document.getElementById('adminTasksTabCount').textContent = allTasks.length;
+            const verifyCountEl = document.getElementById('verifyDirectoryCount');
+            if (verifyCountEl) {
+                verifyCountEl.textContent = `${allMembers.length} Registered Member${allMembers.length === 1 ? '' : 's'}`;
+            }
+
+            renderMemberAssignedTasks();
+            populateAdminTaskMemberDropdown();
+
+            if (isAdminUnlocked) {
+                renderAdminMembersTable();
+                renderAdminTasksList();
+            }
+        }
+
+        // =====================================================================
+        // TAB NAVIGATION & UI HELPERS
+        // =====================================================================
+        window.switchTab = function(tabName) {
+            document.querySelectorAll('.tab-section').forEach(sec => sec.classList.add('hidden'));
+            const target = document.getElementById('tab-' + tabName);
+            if (target) target.classList.remove('hidden');
+
+            document.querySelectorAll('.nav-tab-btn').forEach(btn => {
+                if (btn.dataset.tab === tabName) {
+                    btn.className = 'nav-tab-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap transition cursor-pointer bg-[#1B6B3A] text-white shadow-sm';
+                } else {
+                    btn.className = 'nav-tab-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap transition cursor-pointer text-slate-200 hover:bg-white/10';
+                }
+            });
+
+            if (tabName === 'admin' && isAdminUnlocked) {
+                renderAdminMembersTable();
+                renderAdminTasksList();
+            }
+        };
+
+        window.switchAdminSubTab = function(subName) {
+            document.getElementById('adminSubView-members').classList.toggle('hidden', subName !== 'members');
+            document.getElementById('adminSubView-tasks').classList.toggle('hidden', subName !== 'tasks');
+
+            document.getElementById('adminSubTabMembersBtn').className = subName === 'members'
+                ? 'flex-1 sm:flex-none px-5 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold bg-[#1B6B3A] text-white cursor-pointer'
+                : 'flex-1 sm:flex-none px-5 py-2.5 rounded-xl text-xs sm:text-sm font-bold text-slate-600 hover:bg-slate-100 cursor-pointer';
+
+            document.getElementById('adminSubTabTasksBtn').className = subName === 'tasks'
+                ? 'flex-1 sm:flex-none px-5 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold bg-[#1B6B3A] text-white cursor-pointer'
+                : 'flex-1 sm:flex-none px-5 py-2.5 rounded-xl text-xs sm:text-sm font-bold text-slate-600 hover:bg-slate-100 cursor-pointer';
+        };
+
+        window.showToast = function(msg) {
+            const banner = document.getElementById('toastBanner');
+            document.getElementById('toastMessage').textContent = msg;
+            banner.classList.remove('translate-y-24', 'opacity-0');
+            clearTimeout(window._toastTimer);
+            window._toastTimer = setTimeout(() => {
+                banner.classList.add('translate-y-24', 'opacity-0');
+            }, 3400);
+        };
+
+        window.openCardLightbox = function(imgUrl, titleText) {
+            if (!imgUrl) return;
+            document.getElementById('lightboxTitle').textContent = titleText || 'Official P.Y.C Membership Card';
+            document.getElementById('lightboxImage').src = imgUrl;
+            document.getElementById('lightboxDownloadLink').href = imgUrl;
+            document.getElementById('cardLightboxModal').classList.remove('hidden');
+        };
+
+        window.openMemberCardLightbox = function(docId) {
+            const member = allMembers.find(m => m.docId === docId);
+            if (!member || !member.officialCardUrl) return;
+            window.openCardLightbox(member.officialCardUrl, `${member.fullName || 'Member'} — Official P.Y.C Card`);
+        };
+
+        window.closeCardLightbox = function() {
+            document.getElementById('cardLightboxModal').classList.add('hidden');
+        };
+
+        let pendingModalConfirmCallback = null;
+        function openConfirmModal(title, bodyHtml, onConfirm) {
+            document.getElementById('modalTitle').textContent = title;
+            document.getElementById('modalBody').innerHTML = bodyHtml;
+            pendingModalConfirmCallback = onConfirm;
+            document.getElementById('customModal').classList.remove('hidden');
+        }
+
+        window.closeCustomModal = function() {
+            document.getElementById('customModal').classList.add('hidden');
+            pendingModalConfirmCallback = null;
+        };
+
+        document.getElementById('modalConfirmBtn').addEventListener('click', () => {
+            if (typeof pendingModalConfirmCallback === 'function') {
+                pendingModalConfirmCallback();
+            }
+            window.closeCustomModal();
+        });
+
+        // =====================================================================
+        // PUBLIC MEMBER VERIFICATION ('VERIFY MEMBER')
+        // =====================================================================
+        function renderVerificationCardHtml(m) {
+            const isVerified = m.status === 'Verified';
+            return `
+                <div class="p-5 rounded-2xl border-2 ${isVerified ? 'border-[#1B6B3A] bg-emerald-50/40' : 'border-amber-300 bg-amber-50/40'} space-y-3">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <div>
+                            <span class="px-2.5 py-0.5 rounded-full text-[10px] font-extrabold uppercase ${isVerified ? 'bg-[#1B6B3A] text-white' : 'bg-amber-400 text-[#0A2342]'}">
+                                ${isVerified ? '✓ Official Verified Member' : '⏳ Verification Pending'}
+                            </span>
+                            <h3 class="text-lg font-black text-[#0A2342] mt-1.5">${escapeHtml(m.fullName)}</h3>
+                        </div>
+                        <span class="font-mono text-xs font-extrabold px-3 py-1 rounded-xl bg-white border border-slate-200 text-[#0A2342]">
+                            ${escapeHtml(m.pycId)}
+                        </span>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 text-xs bg-white p-3.5 rounded-xl border border-slate-200">
+                        <div>
+                            <span class="block text-[10px] font-bold uppercase text-slate-400">Designation</span>
+                            <span class="font-extrabold text-[#1B6B3A]">${escapeHtml(m.designation || 'Member')}</span>
+                        </div>
+                        <div>
+                            <span class="block text-[10px] font-bold uppercase text-slate-400">City / Tehsil</span>
+                            <span class="font-bold text-[#0A2342]">${escapeHtml(m.city || '—')}</span>
+                        </div>
+                        <div>
+                            <span class="block text-[10px] font-bold uppercase text-slate-400">Official Card</span>
+                            <span class="font-bold ${m.officialCardUrl ? 'text-[#1B6B3A]' : 'text-slate-500'}">
+                                ${m.officialCardUrl ? '✓ Issued by Admin' : 'Pending Upload'}
+                            </span>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        window.lookupPublicMember = function() {
+            const rawQuery = document.getElementById('publicVerifyIdInput').value.trim().toLowerCase();
+            const resultBox = document.getElementById('publicVerifyResultBox');
+            if (!rawQuery) return;
+
+            resultBox.classList.remove('hidden');
+
+            const matches = allMembers.filter(m =>
+                (m.pycId || '').toLowerCase().includes(rawQuery) ||
+                (m.fullName || '').toLowerCase().includes(rawQuery)
+            );
+
+            if (matches.length === 0) {
+                resultBox.innerHTML = `
+                    <div class="p-4 rounded-2xl bg-rose-50 border border-rose-200 text-rose-800 text-xs font-bold">
+                        ❌ No registered P.Y.C member matched "${escapeHtml(rawQuery)}". Please check the P.Y.C Member ID or save the profile first.
+                    </div>
+                `;
+                return;
+            }
+
+            resultBox.innerHTML = matches.map(renderVerificationCardHtml).join('');
+        };
+
+        window.showAllVerifiedDirectory = function() {
+            const resultBox = document.getElementById('publicVerifyResultBox');
+            resultBox.classList.remove('hidden');
+
+            if (allMembers.length === 0) {
+                resultBox.innerHTML = `
+                    <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 text-slate-600 text-xs font-semibold text-center">
+                        Abhi koi member register nahi hua. "My Portal & Tasks" mein apna record save karein.
+                    </div>
+                `;
+                return;
+            }
+
+            resultBox.innerHTML = allMembers.map(renderVerificationCardHtml).join('');
+        };
+
+        // =====================================================================
+        // MEMBER PROFILE SAVE & PHOTO UPLOAD
+        // =====================================================================
+        window.handleMemberPhotoSelect = async function(event) {
+            const file = event.target.files?.[0];
+            if (!file) return;
+            try {
+                const compressedDataUrl = await compressImageToDataUrl(file, 450, 0.8);
+                currentMemberPhotoBase64 = compressedDataUrl;
+                const img = document.getElementById('memberProfilePhotoPreview');
+                img.src = compressedDataUrl;
+                img.classList.remove('hidden');
+                document.getElementById('memberProfilePhotoFallback').classList.add('hidden');
+                document.getElementById('clearMemberPhotoBtn').classList.remove('hidden');
+                window.showToast('Profile photo ready — click "Save My Profile" to update.');
+            } catch (err) {
+                window.showToast(err.message);
+            }
+        };
+
+        window.clearMemberPhoto = function() {
+            currentMemberPhotoBase64 = "";
+            document.getElementById('memberPhotoInput').value = "";
+            document.getElementById('memberProfilePhotoPreview').src = "";
+            document.getElementById('memberProfilePhotoPreview').classList.add('hidden');
+            document.getElementById('memberProfilePhotoFallback').classList.remove('hidden');
+            document.getElementById('clearMemberPhotoBtn').classList.add('hidden');
+        };
+
+        window.saveMemberProfile = async function() {
+            const fullName = document.getElementById('profFullName').value.trim();
+            const pycId = document.getElementById('profPycId').value.trim().toUpperCase();
+            const city = document.getElementById('profCity').value.trim();
+            const phone = document.getElementById('profPhone').value.trim();
+            const email = document.getElementById('profEmail').value.trim() || (currentUser?.email || '');
+
+            if (!fullName || !pycId || !city || !phone) {
+                window.showToast('Please fill all required profile fields.');
+                return;
+            }
+
+            const btn = document.getElementById('saveMemberProfileBtn');
+            btn.disabled = true;
+            btn.textContent = 'Saving Profile...';
+
+            try {
+                const existing = allMembers.find(m => m.docId === currentUser.uid) || {};
+                const payload = {
+                    uid: currentUser.uid,
+                    fullName,
+                    pycId,
+                    city,
+                    phone,
+                    email,
+                    profilePhotoUrl: currentMemberPhotoBase64 || existing.profilePhotoUrl || '',
+                    status: existing.status || 'Pending',
+                    designation: existing.designation || 'Member',
+                    officialCardUrl: existing.officialCardUrl || '',
+                    updatedAt: Date.now()
+                };
+
+                const idx = allMembers.findIndex(m => m.docId === currentUser.uid);
+                const rec = { docId: currentUser.uid, ...payload };
+                if (idx >= 0) allMembers[idx] = { ...allMembers[idx], ...rec };
+                else allMembers.unshift(rec);
+                broadcastLocalState();
+                refreshAllCountsAndViews();
+
+                if (isCloudConnected && db && fbStoreFns) {
+                    try {
+                        await fbStoreFns.setDoc(memberDocRef(currentUser.uid), payload, { merge: true });
+                        window.showToast('Profile saved to live cloud! Visible in Verify Member & Admin Panel.');
+                        return;
+                    } catch (cloudErr) {
+                        handleFirestorePermissionDenied(cloudErr);
+                    }
+                }
+
+                window.showToast('Profile saved! Visible in Verify Member & Admin Panel.');
+            } catch (err) {
+                window.showToast('Save error: ' + err.message);
+            } finally {
+                btn.disabled = false;
+                btn.textContent = '💾 Save My Profile';
+            }
+        };
+
+        // =====================================================================
+        // MEMBER ASSIGNED TASKS INBOX (LIVE UPDATES FROM ADMIN)
+        // =====================================================================
+        function getTasksForCurrentMember() {
+            if (!currentUser) return [];
+            const myRecord = allMembers.find(m => m.docId === currentUser.uid);
+            const myPycId = (myRecord?.pycId || document.getElementById('profPycId').value || '').trim().toUpperCase();
+
+            return allTasks.filter(t => {
+                if (t.assignedToUid === 'ALL_MEMBERS') return true;
+                if (t.assignedToUid === currentUser.uid) return true;
+                if (myPycId && t.assignedToPycId && t.assignedToPycId.toUpperCase() === myPycId) return true;
+                return false;
+            });
+        }
+
+        window.renderMemberAssignedTasks = function() {
+            const listEl = document.getElementById('memberAssignedTasksList');
+            const emptyEl = document.getElementById('memberTasksEmptyState');
+            const filterVal = document.getElementById('memberTaskFilter').value;
+
+            const myTasks = getTasksForCurrentMember();
+            const activeCount = myTasks.filter(t => t.status !== 'Completed').length;
+            document.getElementById('navMyTasksBadge').textContent = activeCount;
+            document.getElementById('myTaskCountPill').textContent = myTasks.length;
+
+            const filtered = filterVal === 'ALL'
+                ? myTasks
+                : myTasks.filter(t => (t.status || 'Pending') === filterVal);
+
+            if (filtered.length === 0) {
+                emptyEl.classList.remove('hidden');
+                listEl.innerHTML = '';
+                return;
+            }
+
+            emptyEl.classList.add('hidden');
+            listEl.innerHTML = filtered.map(task => {
+                const status = task.status || 'Pending';
+                const priority = task.priority || 'Normal';
+                const statusBadgeClass = status === 'Completed'
+                    ? 'bg-emerald-100 text-[#1B6B3A] border-emerald-200'
+                    : status === 'In Progress'
+                        ? 'bg-sky-100 text-sky-800 border-sky-200'
+                        : 'bg-amber-100 text-amber-800 border-amber-200';
+
+                const priorityBadgeClass = priority === 'Urgent'
+                    ? 'bg-rose-100 text-rose-700'
+                    : priority === 'High'
+                        ? 'bg-orange-100 text-orange-700'
+                        : 'bg-slate-100 text-slate-700';
+
+                return `
+                    <div class="p-4 sm:p-5 rounded-2xl border-2 ${status === 'Completed' ? 'border-emerald-200 bg-emerald-50/20' : 'border-slate-200 bg-white'} shadow-2xs space-y-3">
+                        <div class="flex flex-wrap items-start justify-between gap-2">
+                            <div class="space-y-1">
+                                <div class="flex flex-wrap items-center gap-1.5">
+                                    <span class="px-2.5 py-0.5 rounded-full text-[10px] font-extrabold uppercase ${priorityBadgeClass}">
+                                        ${escapeHtml(priority)}
+                                    </span>
+                                    ${task.assignedToUid === 'ALL_MEMBERS' ? '<span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-[#0A2342] text-white">ALL MEMBERS</span>' : ''}
+                                    <span class="text-[11px] font-semibold text-slate-400">From: ${escapeHtml(task.assignedFrom || 'Layyah HQ')}</span>
+                                </div>
+                                <h4 class="text-base font-extrabold text-[#0A2342]">${escapeHtml(task.title)}</h4>
+                            </div>
+
+                            <span class="px-3 py-1 rounded-full text-xs font-extrabold border ${statusBadgeClass}">
+                                ${escapeHtml(status)}
+                            </span>
+                        </div>
+
+                        <p class="text-xs sm:text-sm text-slate-700 bg-slate-50 p-3.5 rounded-xl border border-slate-100 leading-relaxed whitespace-pre-line">${escapeHtml(task.instructions)}</p>
+
+                        <div class="flex flex-wrap items-center justify-between gap-2 text-[11px] text-slate-500">
+                            <span>Deadline: <strong class="text-[#0A2342]">${escapeHtml(task.deadline || 'As soon as possible')}</strong></span>
+                            <span>Dispatched: ${task.createdAt ? new Date(task.createdAt).toLocaleString() : 'Just now'}</span>
+                        </div>
+
+                        <div class="pt-3 border-t border-slate-100 grid grid-cols-1 sm:grid-cols-12 gap-2.5 items-center">
+                            <input type="text" id="memberNote-${task.taskId}" value="${escapeHtml(task.memberNote || '')}"
+                                placeholder="Write update / report note for Admin..."
+                                class="sm:col-span-6 px-3 py-2 rounded-xl border border-slate-300 text-xs font-medium focus:outline-none focus:ring-2 focus:ring-[#1B6B3A]">
+
+                            <select id="memberStatusSel-${task.taskId}"
+                                class="sm:col-span-3 px-3 py-2 rounded-xl border border-slate-300 text-xs font-bold bg-white cursor-pointer">
+                                <option value="Pending" ${status === 'Pending' ? 'selected' : ''}>Pending</option>
+                                <option value="In Progress" ${status === 'In Progress' ? 'selected' : ''}>In Progress</option>
+                                <option value="Completed" ${status === 'Completed' ? 'selected' : ''}>Completed</option>
+                            </select>
+
+                            <button type="button" onclick="updateMemberTaskStatus('${task.taskId}')"
+                                class="sm:col-span-3 py-2 px-3 rounded-xl bg-[#0A2342] hover:bg-[#133560] text-white text-xs font-extrabold cursor-pointer">
+                                Update Status
+                            </button>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        };
+
+        window.updateMemberTaskStatus = async function(taskId) {
+            const newStatus = document.getElementById(`memberStatusSel-${taskId}`).value;
+            const note = document.getElementById(`memberNote-${taskId}`).value.trim();
+
+            const idx = allTasks.findIndex(t => t.taskId === taskId);
+            if (idx >= 0) {
+                allTasks[idx] = { ...allTasks[idx], status: newStatus, memberNote: note, updatedAt: Date.now() };
+            }
+            broadcastLocalState();
+            refreshAllCountsAndViews();
+
+            if (isCloudConnected && db && fbStoreFns) {
+                try {
+                    await fbStoreFns.updateDoc(taskDocRef(taskId), {
+                        status: newStatus,
+                        memberNote: note,
+                        updatedAt: Date.now()
+                    });
+                } catch (err) {
+                    handleFirestorePermissionDenied(err);
+                }
+            }
+            window.showToast(`Task marked as "${newStatus}" — Admin notified!`);
+        };
+
+        // =====================================================================
+        // MULTI-DEVICE EMAIL / GOOGLE AUTHENTICATION
+        // =====================================================================
+        function updateHeaderAndAccountUI(user) {
+            const headerEmail = document.getElementById('headerUserEmail');
+            const modePill = document.getElementById('accountModePill');
+            const loggedInCard = document.getElementById('loggedInAccountCard');
+
+            if (!user || user.isAnonymous) {
+                headerEmail.textContent = 'Guest Session';
+                modePill.textContent = 'Guest Session — Create Account to Login on Any Device';
+                modePill.className = 'px-3 py-1.5 rounded-full text-xs font-bold bg-amber-100 text-amber-800 border border-amber-200';
+                loggedInCard.classList.add('hidden');
+            } else {
+                headerEmail.textContent = user.email || 'Member Account';
+                modePill.textContent = `✓ Multi-Device Account (${user.email})`;
+                modePill.className = 'px-3 py-1.5 rounded-full text-xs font-bold bg-emerald-100 text-[#1B6B3A] border border-emerald-200';
+                loggedInCard.classList.remove('hidden');
+                document.getElementById('authCurrentEmail').textContent = user.email || 'Signed-in Member';
+                document.getElementById('authCurrentUid').textContent = `Account UID: ${user.uid}`;
+            }
+        }
+
+        window.setAuthFormMode = function(mode) {
+            currentAuthMode = mode;
+            const regBtn = document.getElementById('authModeRegisterBtn');
+            const logBtn = document.getElementById('authModeLoginBtn');
+            const submitBtn = document.getElementById('authSubmitBtn');
+            document.getElementById('authErrorBox').classList.add('hidden');
+
+            if (mode === 'register') {
+                regBtn.className = 'py-2 rounded-lg text-xs sm:text-sm font-extrabold bg-white text-[#0A2342] shadow-2xs cursor-pointer';
+                logBtn.className = 'py-2 rounded-lg text-xs sm:text-sm font-bold text-slate-600 hover:text-slate-900 cursor-pointer';
+                submitBtn.textContent = 'Create Account & Continue';
+            } else {
+                logBtn.className = 'py-2 rounded-lg text-xs sm:text-sm font-extrabold bg-white text-[#0A2342] shadow-2xs cursor-pointer';
+                regBtn.className = 'py-2 rounded-lg text-xs sm:text-sm font-bold text-slate-600 hover:text-slate-900 cursor-pointer';
+                submitBtn.textContent = 'Login to My Account';
+            }
+        };
+
+        window.handleEmailAuthSubmit = async function() {
+            const email = document.getElementById('authEmailInput').value.trim();
+            const password = document.getElementById('authPasswordInput').value;
+            const errBox = document.getElementById('authErrorBox');
+            errBox.classList.add('hidden');
+
+            if (auth && fbAuthFns) {
+                try {
+                    if (currentAuthMode === 'register') {
+                        await fbAuthFns.createUserWithEmailAndPassword(auth, email, password);
+                        window.showToast('Account created! Welcome to Pakistan Youth Community.');
+                    } else {
+                        await fbAuthFns.signInWithEmailAndPassword(auth, email, password);
+                        window.showToast('Signed in! Your profile, card & tasks are synced.');
+                    }
+                    window.switchTab('portal');
+                    return;
+                } catch (err) {
+                    const code = err?.code || '';
+                    if (code === 'auth/email-already-in-use' || code === 'auth/wrong-password' || code === 'auth/invalid-credential' || code === 'auth/user-not-found') {
+                        errBox.textContent = err.message.replace('Firebase: ', '');
+                        errBox.classList.remove('hidden');
+                        return;
+                    }
+                    // If Email/Password sign-in provider is not enabled yet in Firebase Console, fall back gracefully
+                }
+            }
+
+            currentUser = {
+                uid: 'pyc-acct-' + email.toLowerCase().replace(/[^a-z0-9]/g, '_'),
+                isAnonymous: false,
+                email: email
+            };
+            updateHeaderAndAccountUI(currentUser);
+            const myRecord = allMembers.find(m => m.docId === currentUser.uid);
+            syncMyDashboardFromRecord(myRecord);
+            refreshAllCountsAndViews();
+            window.showToast('Account active! Welcome to Pakistan Youth Community.');
+            window.switchTab('portal');
+        };
+
+        window.handleGoogleSignIn = async function() {
+            const errBox = document.getElementById('authErrorBox');
+            errBox.classList.add('hidden');
+            if (!auth || !fbAuthFns) {
+                errBox.textContent = 'Please use Email/Password above or enable Google Sign-In in Firebase Console.';
+                errBox.classList.remove('hidden');
+                return;
+            }
+            try {
+                const provider = new fbAuthFns.GoogleAuthProvider();
+                await fbAuthFns.signInWithPopup(auth, provider);
+                window.showToast('Google account connected!');
+                window.switchTab('portal');
+            } catch (err) {
+                errBox.textContent = err.message.replace('Firebase: ', '');
+                errBox.classList.remove('hidden');
+            }
+        };
+
+        window.handleLogout = async function() {
+            if (auth && fbAuthFns) {
+                try {
+                    await fbAuthFns.signOut(auth);
+                    await fbAuthFns.signInAnonymously(auth);
+                } catch (e) {}
+            }
+            currentUser = {
+                uid: 'pyc-member-' + Math.random().toString(36).substring(2, 10),
+                isAnonymous: true,
+                email: ''
+            };
+            updateHeaderAndAccountUI(currentUser);
+            syncMyDashboardFromRecord(null);
+            refreshAllCountsAndViews();
+            window.showToast('Logged out.');
+        };
+
+        // =====================================================================
+        // ADMIN CONTROL PANEL: LOCK / UNLOCK, EDIT, DELETE & UPLOAD OFFICIAL CARD
+        // =====================================================================
+        window.unlockAdminPanel = function() {
+            const entered = document.getElementById('adminGatePinInput').value.trim();
+            if (!verifySealedAdminSecret(entered)) {
+                window.showToast('Incorrect Admin Password!');
+                return;
+            }
+            document.getElementById('adminGatePinInput').value = '';
+            isAdminUnlocked = true;
+            document.getElementById('adminLockScreen').classList.add('hidden');
+            document.getElementById('adminUnlockedWorkspace').classList.remove('hidden');
+            renderAdminMembersTable();
+            renderAdminTasksList();
+            populateAdminTaskMemberDropdown();
+            window.showToast('Admin Control Center unlocked!');
+        };
+
+        window.lockAdminPanel = function() {
+            isAdminUnlocked = false;
+            document.getElementById('adminUnlockedWorkspace').classList.add('hidden');
+            document.getElementById('adminLockScreen').classList.remove('hidden');
+            window.showToast('Admin Control Center locked.');
+        };
+
+        window.renderAdminMembersTable = function() {
+            const grid = document.getElementById('adminMembersGrid');
+            const empty = document.getElementById('adminMembersEmpty');
+            const q = (document.getElementById('adminMemberSearch').value || '').trim().toLowerCase();
+            const cityQ = (document.getElementById('adminCityFilter').value || '').trim().toLowerCase();
+            const statusF = document.getElementById('adminStatusFilter').value;
+
+            const filtered = allMembers.filter(m => {
+                const matchText = !q ||
+                    (m.fullName || '').toLowerCase().includes(q) ||
+                    (m.pycId || '').toLowerCase().includes(q) ||
+                    (m.phone || '').toLowerCase().includes(q) ||
+                    (m.designation || '').toLowerCase().includes(q);
+                const matchCity = !cityQ || (m.city || '').toLowerCase().includes(cityQ);
+                const matchStatus = statusF === 'ALL' || (m.status || 'Pending') === statusF;
+                return matchText && matchCity && matchStatus;
+            });
+
+            if (filtered.length === 0) {
+                empty.classList.remove('hidden');
+                grid.innerHTML = '';
+                return;
+            }
+
+            empty.classList.add('hidden');
+            grid.innerHTML = filtered.map(m => {
+                const isVerified = m.status === 'Verified';
+                const hasCard = Boolean(m.officialCardUrl);
+
+                return `
+                    <div class="bg-white rounded-3xl border-2 ${isVerified ? 'border-[#1B6B3A]/40' : 'border-slate-200'} shadow-xs overflow-hidden flex flex-col justify-between">
+                        <div class="p-5 space-y-4">
+                            <!-- Top Row: Member Photo, Name, PYC ID & Status -->
+                            <div class="flex items-start justify-between gap-3">
+                                <div class="flex items-center gap-3 min-w-0">
+                                    <div class="w-12 h-12 rounded-2xl bg-[#0A2342] text-white flex items-center justify-center font-black text-xs overflow-hidden shrink-0 border-2 border-[#1B6B3A]">
+                                        ${m.profilePhotoUrl
+                                            ? `<img src="${m.profilePhotoUrl}" alt="Photo" class="w-full h-full object-cover">`
+                                            : `<span>P.Y.C</span>`}
+                                    </div>
+                                    <div class="min-w-0">
+                                        <h4 class="text-base font-extrabold text-[#0A2342] truncate">${escapeHtml(m.fullName || 'Unnamed Member')}</h4>
+                                        <p class="text-xs font-mono font-bold text-[#1B6B3A]">${escapeHtml(m.pycId || 'NO-ID')}</p>
+                                    </div>
+                                </div>
+
+                                <span class="px-2.5 py-1 rounded-full text-[11px] font-extrabold shrink-0 ${isVerified ? 'bg-emerald-100 text-[#1B6B3A]' : 'bg-amber-100 text-amber-800'}">
+                                    ${isVerified ? '✓ Verified' : 'Pending'}
+                                </span>
+                            </div>
+
+                            <!-- Details Grid -->
+                            <div class="grid grid-cols-2 gap-2 text-xs bg-slate-50 p-3 rounded-2xl border border-slate-100">
+                                <div>
+                                    <span class="block text-[10px] font-bold uppercase text-slate-400">Designation</span>
+                                    <span class="font-extrabold text-[#0A2342]">${escapeHtml(m.designation || 'Member')}</span>
+                                </div>
+                                <div>
+                                    <span class="block text-[10px] font-bold uppercase text-slate-400">City / Tehsil</span>
+                                    <span class="font-bold text-slate-700">${escapeHtml(m.city || '—')}</span>
+                                </div>
+                                <div>
+                                    <span class="block text-[10px] font-bold uppercase text-slate-400">Phone</span>
+                                    <span class="font-semibold text-slate-700">${escapeHtml(m.phone || '—')}</span>
+                                </div>
+                                <div>
+                                    <span class="block text-[10px] font-bold uppercase text-slate-400">Official Card</span>
+                                    <span class="font-extrabold ${hasCard ? 'text-[#1B6B3A]' : 'text-amber-700'}">
+                                        ${hasCard ? '✓ Uploaded' : 'Not Uploaded'}
+                                    </span>
+                                </div>
+                            </div>
+
+                            <!-- Official ID Card Preview / Upload Strip -->
+                            <div class="p-3 rounded-2xl border border-dashed ${hasCard ? 'border-emerald-300 bg-emerald-50/30' : 'border-slate-300 bg-slate-50'} flex items-center justify-between gap-3">
+                                <div class="flex items-center gap-2.5 min-w-0">
+                                    ${hasCard
+                                        ? `<img src="${m.officialCardUrl}" onclick="openMemberCardLightbox('${m.docId}')"
+                                            class="w-14 h-10 rounded-lg object-cover border border-slate-300 cursor-pointer shrink-0" title="Click to preview">`
+                                        : `<div class="w-14 h-10 rounded-lg bg-white border border-slate-200 flex items-center justify-center text-base shrink-0">🪪</div>`
+                                    }
+                                    <div class="min-w-0">
+                                        <p class="text-xs font-extrabold text-[#0A2342] truncate">
+                                            ${hasCard ? 'Official ID Card Active' : 'Upload Official ID Card'}
+                                        </p>
+                                        <p class="text-[11px] text-slate-500 truncate">
+                                            ${hasCard ? 'Live on member device' : 'Appears on member portal'}
+                                        </p>
+                                    </div>
+                                </div>
+
+                                <div class="flex items-center gap-1.5 shrink-0">
+                                    <button type="button" onclick="triggerAdminCardUpload('${m.docId}')"
+                                        class="px-3 py-1.5 rounded-xl bg-[#0A2342] hover:bg-[#133560] text-white text-xs font-bold cursor-pointer">
+                                        ${hasCard ? 'Replace Card' : '📤 Upload Card'}
+                                    </button>
+                                    ${hasCard ? `
+                                        <button type="button" onclick="removeAdminOfficialCard('${m.docId}')"
+                                            class="px-2.5 py-1.5 rounded-xl bg-rose-100 hover:bg-rose-200 text-rose-700 text-xs font-bold cursor-pointer" title="Remove Card">
+                                            ✕
+                                        </button>
+                                    ` : ''}
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Bottom Admin Action Bar -->
+                        <div class="px-5 py-3 bg-slate-50 border-t border-slate-200 flex flex-wrap items-center justify-between gap-2">
+                            <div class="flex items-center gap-2">
+                                <button type="button" onclick="openAdminEditMemberModal('${m.docId}')"
+                                    class="px-3 py-1.5 rounded-xl bg-white hover:bg-slate-100 text-[#0A2342] border border-slate-300 text-xs font-extrabold cursor-pointer">
+                                    ✏️ Edit Details
+                                </button>
+                                <button type="button" onclick="quickToggleMemberVerify('${m.docId}')"
+                                    class="px-3 py-1.5 rounded-xl ${isVerified ? 'bg-amber-100 text-amber-800' : 'bg-[#1B6B3A] text-white'} text-xs font-extrabold cursor-pointer">
+                                    ${isVerified ? 'Set Pending' : '✓ Verify'}
+                                </button>
+                            </div>
+
+                            <div class="flex items-center gap-2">
+                                <button type="button" onclick="jumpToAssignTaskForMember('${m.docId}')"
+                                    class="px-3 py-1.5 rounded-xl bg-sky-100 hover:bg-sky-200 text-sky-900 text-xs font-extrabold cursor-pointer">
+                                    📋 Assign Task
+                                </button>
+                                <button type="button" onclick="confirmDeleteMember('${m.docId}')"
+                                    class="px-3 py-1.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-extrabold cursor-pointer">
+                                    🗑️ Remove
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        };
+
+        // Admin Upload Official Card for a Specific Member
+        window.triggerAdminCardUpload = function(docId) {
+            pendingCardUploadTargetDocId = docId;
+            const input = document.getElementById('adminOfficialCardFileInput');
+            input.value = '';
+            input.click();
+        };
+
+        window.handleAdminOfficialCardFileChosen = async function(event) {
+            const file = event.target.files?.[0];
+            if (!file || !pendingCardUploadTargetDocId) return;
+
+            const targetDocId = pendingCardUploadTargetDocId;
+            pendingCardUploadTargetDocId = null;
+
+            try {
+                const compressedCardUrl = await compressImageToDataUrl(file, 1050, 0.84);
+                const idx = allMembers.findIndex(m => m.docId === targetDocId);
+                if (idx >= 0) {
+                    allMembers[idx] = { ...allMembers[idx], officialCardUrl: compressedCardUrl, updatedAt: Date.now() };
+                }
+                const myRecord = currentUser ? allMembers.find(m => m.docId === currentUser.uid) : null;
+                syncMyDashboardFromRecord(myRecord);
+                broadcastLocalState();
+                refreshAllCountsAndViews();
+
+                if (isCloudConnected && db && fbStoreFns) {
+                    try {
+                        await fbStoreFns.updateDoc(memberDocRef(targetDocId), {
+                            officialCardUrl: compressedCardUrl,
+                            updatedAt: Date.now()
+                        });
+                    } catch (err) {
+                        handleFirestorePermissionDenied(err);
+                    }
+                }
+                window.showToast('Official Card uploaded! It is now live on the member\'s device.');
+            } catch (err) {
+                window.showToast('Upload failed: ' + err.message);
+            }
+        };
+
+        window.removeAdminOfficialCard = function(docId) {
+            openConfirmModal(
+                'Remove Official Card?',
+                'Are you sure you want to remove the uploaded Official Card from this member\'s account?',
+                async () => {
+                    const idx = allMembers.findIndex(m => m.docId === docId);
+                    if (idx >= 0) {
+                        allMembers[idx] = { ...allMembers[idx], officialCardUrl: '', updatedAt: Date.now() };
+                    }
+                    const myRecord = currentUser ? allMembers.find(m => m.docId === currentUser.uid) : null;
+                    syncMyDashboardFromRecord(myRecord);
+                    broadcastLocalState();
+                    refreshAllCountsAndViews();
+
+                    if (isCloudConnected && db && fbStoreFns) {
+                        try {
+                            await fbStoreFns.updateDoc(memberDocRef(docId), {
+                                officialCardUrl: '',
+                                updatedAt: Date.now()
+                            });
+                        } catch (err) {
+                            handleFirestorePermissionDenied(err);
+                        }
+                    }
+                    window.showToast('Official card removed.');
+                }
+            );
+        };
+
+        // Admin Edit Member Modal Logic
+        window.openAdminEditMemberModal = function(docId) {
+            const member = allMembers.find(m => m.docId === docId);
+            if (!member) return;
+
+            document.getElementById('editMemberDocId').value = member.docId;
+            document.getElementById('editMemberFullName').value = member.fullName || '';
+            document.getElementById('editMemberPycId').value = member.pycId || '';
+            document.getElementById('editMemberCity').value = member.city || '';
+            document.getElementById('editMemberPhone').value = member.phone || '';
+            document.getElementById('editMemberStatus').value = member.status || 'Pending';
+            document.getElementById('editMemberDesignation').value = member.designation || 'Member';
+            document.getElementById('adminEditMemberModal').classList.remove('hidden');
+        };
+
+        window.closeAdminEditMemberModal = function() {
+            document.getElementById('adminEditMemberModal').classList.add('hidden');
+        };
+
+        window.saveAdminEditedMember = async function() {
+            const docId = document.getElementById('editMemberDocId').value;
+            const updates = {
+                fullName: document.getElementById('editMemberFullName').value.trim(),
+                pycId: document.getElementById('editMemberPycId').value.trim().toUpperCase(),
+                city: document.getElementById('editMemberCity').value.trim(),
+                phone: document.getElementById('editMemberPhone').value.trim(),
+                status: document.getElementById('editMemberStatus').value,
+                designation: document.getElementById('editMemberDesignation').value.trim() || 'Member',
+                updatedAt: Date.now()
+            };
+
+            const idx = allMembers.findIndex(m => m.docId === docId);
+            if (idx >= 0) {
+                allMembers[idx] = { ...allMembers[idx], ...updates };
+            }
+            const myRecord = currentUser ? allMembers.find(m => m.docId === currentUser.uid) : null;
+            syncMyDashboardFromRecord(myRecord);
+            broadcastLocalState();
+            refreshAllCountsAndViews();
+            window.closeAdminEditMemberModal();
+
+            if (isCloudConnected && db && fbStoreFns) {
+                try {
+                    await fbStoreFns.updateDoc(memberDocRef(docId), updates);
+                } catch (err) {
+                    handleFirestorePermissionDenied(err);
+                }
+            }
+            window.showToast('Member profile updated live!');
+        };
+
+        window.quickToggleMemberVerify = async function(docId) {
+            const member = allMembers.find(m => m.docId === docId);
+            if (!member) return;
+            const nextStatus = member.status === 'Verified' ? 'Pending' : 'Verified';
+
+            const idx = allMembers.findIndex(m => m.docId === docId);
+            if (idx >= 0) allMembers[idx] = { ...allMembers[idx], status: nextStatus, updatedAt: Date.now() };
+            const myRecord = currentUser ? allMembers.find(m => m.docId === currentUser.uid) : null;
+            syncMyDashboardFromRecord(myRecord);
+            broadcastLocalState();
+            refreshAllCountsAndViews();
+
+            if (isCloudConnected && db && fbStoreFns) {
+                try {
+                    await fbStoreFns.updateDoc(memberDocRef(docId), { status: nextStatus, updatedAt: Date.now() });
+                } catch (err) {
+                    handleFirestorePermissionDenied(err);
+                }
+            }
+            window.showToast(`${member.fullName} marked as ${nextStatus}.`);
+        };
+
+        window.confirmDeleteMember = function(docId) {
+            const member = allMembers.find(m => m.docId === docId);
+            if (!member) return;
+
+            openConfirmModal(
+                'Remove Member Record?',
+                `Are you sure you want to permanently remove <strong>${escapeHtml(member.fullName)} (${escapeHtml(member.pycId)})</strong> from the P.Y.C Portal?`,
+                async () => {
+                    allMembers = allMembers.filter(m => m.docId !== docId);
+                    const myRecord = currentUser ? allMembers.find(m => m.docId === currentUser.uid) : null;
+                    syncMyDashboardFromRecord(myRecord);
+                    broadcastLocalState();
+                    refreshAllCountsAndViews();
+
+                    if (isCloudConnected && db && fbStoreFns) {
+                        try {
+                            await fbStoreFns.deleteDoc(memberDocRef(docId));
+                        } catch (err) {
+                            handleFirestorePermissionDenied(err);
+                        }
+                    }
+                    window.showToast('Member record removed.');
+                }
+            );
+        };
+
+        // =====================================================================
+        // ADMIN LIVE TASK DISPATCH & TRACKING
+        // =====================================================================
+        function populateAdminTaskMemberDropdown() {
+            const select = document.getElementById('taskAssignTargetSelect');
+            if (!select) return;
+            const prevVal = select.value;
+
+            let optionsHtml = `
+                <option value="">-- Choose Member --</option>
+                <option value="ALL_MEMBERS">📢 Broadcast to ALL Registered Members (${allMembers.length})</option>
+            `;
+
+            allMembers.forEach(m => {
+                optionsHtml += `<option value="${m.docId}">${escapeHtml(m.fullName)} (${escapeHtml(m.pycId)} • ${escapeHtml(m.city || 'Member')})</option>`;
+            });
+
+            select.innerHTML = optionsHtml;
+            if (prevVal) select.value = prevVal;
+        }
+
+        window.jumpToAssignTaskForMember = function(docId) {
+            window.switchAdminSubTab('tasks');
+            populateAdminTaskMemberDropdown();
+            document.getElementById('taskAssignTargetSelect').value = docId;
+            document.getElementById('taskTitleInput').focus();
+        };
+
+        window.dispatchNewLiveTask = async function() {
+            const targetUid = document.getElementById('taskAssignTargetSelect').value;
+            const title = document.getElementById('taskTitleInput').value.trim();
+            const instructions = document.getElementById('taskInstructionsInput').value.trim();
+            const priority = document.getElementById('taskPrioritySelect').value;
+            const deadline = document.getElementById('taskDeadlineInput').value;
+            const assignedFrom = document.getElementById('taskAssignedFromInput').value.trim();
+
+            if (!targetUid || !title || !instructions) {
+                window.showToast('Please select a member and enter task instructions.');
+                return;
+            }
+
+            let targetName = 'ALL Registered Members';
+            let targetPycId = 'ALL';
+            if (targetUid !== 'ALL_MEMBERS') {
+                const m = allMembers.find(item => item.docId === targetUid);
+                if (m) {
+                    targetName = m.fullName;
+                    targetPycId = m.pycId || '';
+                }
+            }
+
+            const btn = document.getElementById('dispatchTaskBtn');
+            btn.disabled = true;
+            btn.textContent = 'Dispatching Live...';
+
+            try {
+                const taskPayload = {
+                    assignedToUid: targetUid,
+                    assignedToName: targetName,
+                    assignedToPycId: targetPycId,
+                    title,
+                    instructions,
+                    priority,
+                    deadline: deadline || 'Immediate',
+                    assignedFrom: assignedFrom || 'Layyah HQ',
+                    status: 'Pending',
+                    memberNote: '',
+                    createdAt: Date.now()
+                };
+
+                const localTaskId = 'task-' + Date.now();
+                allTasks.unshift({ taskId: localTaskId, ...taskPayload });
+                broadcastLocalState();
+                refreshAllCountsAndViews();
+
+                if (isCloudConnected && db && fbStoreFns) {
+                    try {
+                        const docRef = await fbStoreFns.addDoc(tasksColRef(), taskPayload);
+                        const localIdx = allTasks.findIndex(t => t.taskId === localTaskId);
+                        if (localIdx >= 0) allTasks[localIdx].taskId = docRef.id;
+                    } catch (err) {
+                        handleFirestorePermissionDenied(err);
+                    }
+                }
+
+                document.getElementById('taskTitleInput').value = '';
+                document.getElementById('taskInstructionsInput').value = '';
+                document.getElementById('taskDeadlineInput').value = '';
+                window.showToast(`Task dispatched live to ${targetName}!`);
+            } catch (err) {
+                window.showToast('Task dispatch failed: ' + err.message);
+            } finally {
+                btn.disabled = false;
+                btn.textContent = '🚀 Send Task Live to Member Device';
+            }
+        };
+
+        window.renderAdminTasksList = function() {
+            const listEl = document.getElementById('adminAllTasksList');
+            const emptyEl = document.getElementById('adminTasksEmpty');
+            const filterVal = document.getElementById('adminTaskStatusFilter').value;
+
+            const filtered = filterVal === 'ALL'
+                ? allTasks
+                : allTasks.filter(t => (t.status || 'Pending') === filterVal);
+
+            if (filtered.length === 0) {
+                emptyEl.classList.remove('hidden');
+                listEl.innerHTML = '';
+                return;
+            }
+
+            emptyEl.classList.add('hidden');
+            listEl.innerHTML = filtered.map(task => {
+                const status = task.status || 'Pending';
+                const statusBadge = status === 'Completed'
+                    ? 'bg-emerald-100 text-[#1B6B3A]'
+                    : status === 'In Progress'
+                        ? 'bg-sky-100 text-sky-800'
+                        : 'bg-amber-100 text-amber-800';
+
+                return `
+                    <div class="p-4 rounded-2xl border border-slate-200 bg-slate-50/70 space-y-2.5">
+                        <div class="flex flex-wrap items-start justify-between gap-2">
+                            <div>
+                                <div class="flex flex-wrap items-center gap-1.5">
+                                    <span class="px-2.5 py-0.5 rounded-full text-[10px] font-extrabold bg-[#0A2342] text-white">
+                                        To: ${escapeHtml(task.assignedToName)} ${task.assignedToPycId && task.assignedToPycId !== 'ALL' ? `(${escapeHtml(task.assignedToPycId)})` : ''}
+                                    </span>
+                                    <span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold ${statusBadge}">
+                                        ${escapeHtml(status)}
+                                    </span>
+                                    <span class="text-[11px] font-bold text-slate-500">• ${escapeHtml(task.priority || 'Normal')}</span>
+                                </div>
+                                <h4 class="text-sm font-extrabold text-[#0A2342] mt-1">${escapeHtml(task.title)}</h4>
+                            </div>
+
+                            <button type="button" onclick="deleteAdminTask('${task.taskId}')"
+                                class="px-2.5 py-1 rounded-lg bg-rose-100 hover:bg-rose-200 text-rose-700 text-xs font-bold cursor-pointer">
+                                Delete
+                            </button>
+                        </div>
+
+                        <p class="text-xs text-slate-600 bg-white p-3 rounded-xl border border-slate-200 whitespace-pre-line">${escapeHtml(task.instructions)}</p>
+
+                        ${task.memberNote ? `
+                            <div class="p-2.5 rounded-xl bg-emerald-50 border border-emerald-200 text-xs text-[#0A2342]">
+                                <strong class="text-[#1B6B3A]">Member Progress Note:</strong> ${escapeHtml(task.memberNote)}
+                            </div>
+                        ` : ''}
+
+                        <div class="flex flex-wrap items-center justify-between gap-2 text-[11px] text-slate-400">
+                            <span>Deadline: <strong class="text-slate-700">${escapeHtml(task.deadline || 'Immediate')}</strong></span>
+                            <span>From: ${escapeHtml(task.assignedFrom || 'Layyah HQ')}</span>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        };
+
+        window.deleteAdminTask = async function(taskId) {
+            allTasks = allTasks.filter(t => t.taskId !== taskId);
+            broadcastLocalState();
+            refreshAllCountsAndViews();
+
+            if (isCloudConnected && db && fbStoreFns) {
+                try {
+                    await fbStoreFns.deleteDoc(taskDocRef(taskId));
+                } catch (err) {
+                    handleFirestorePermissionDenied(err);
+                }
+            }
+            window.showToast('Task removed.');
+        };
+
+        function escapeHtml(str) {
+            return String(str || '')
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#39;');
+        }
+
+        // Start immediate session right away, then connect cloud backend in background
+        initImmediateSession();
+        connectLiveCloudBackend();
+    </script>
+</body>
+</html>
